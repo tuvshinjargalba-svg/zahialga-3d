@@ -1,0 +1,1353 @@
+<title>Захиалгын Дэлгүүр</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Russo+One&family=Oswald:wght@700&family=Rubik+Mono+One&family=Caveat:wght@700&display=swap">
+<style>
+/* Layout: white studio. Sticky header; product picker strip; tools | flat pattern | 3D preview; order cards below. Single light theme by design. */
+:root{
+  --bg:#ffffff; --page:#e9ecef; --surface:#ffffff; --surface-2:#f2f4f6; --line:#e3e6ea; --line-2:#d3d8de;
+  --fg:#1f2933; --muted:#7b8794; --ink:#1e252d;
+  --dark:#1e252d; --dark-2:#262e37; --dark-3:#2f3843; --dark-line:#38424e; --dark-fg:#c3cbd4; --dark-mute:#8a96a3; --green:#56a845; --green-d:#4a9a3a;
+  --accent:#1a8fd6; --accent-fg:#ffffff; --accent-soft:#e4f2fb;
+  --stage:#f8f9fb; --stage-line:#dfe3ea; --stage-fg:#64748b;
+  --view-a:#ffffff; --view-b:#eceef3;
+  --ok:#15803d; --ok-soft:#e8f6ed; --warn:#a15c07; --warn-soft:#fdf3e2;
+  --bad:#c0262d; --bad-soft:#fdecec; --info:#2453d6; --info-soft:#eef2fd;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.05);
+  --display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:4px; color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{font-family:var(--display);font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;white-space:nowrap;letter-spacing:-.01em}
+.brand .dot{width:28px;height:28px;min-width:28px;flex:0 0 28px;display:block;border-radius:8px;background:var(--ink);position:relative}
+#shopName{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){.bar{gap:10px}.brand{font-size:15px;max-width:100%}nav{margin-left:0;width:100%;order:4}nav button{flex:1;padding:7px 8px}.acct{margin-left:auto}}
+.brand .dot::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2.5px solid #fff}
+.acct{display:flex;align-items:center;gap:8px;font-size:13px;order:3;line-height:1.25}
+.acct .av{width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;font-weight:800;border:1px solid var(--line)}
+.acct .role{color:var(--muted);font-size:12px}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap;background:var(--surface-2);padding:4px;border-radius:12px}
+nav button{font:inherit;font-weight:600;font-size:14px;border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:9px;cursor:pointer}
+nav button:hover{color:var(--fg)}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.count{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-size:11px;font-weight:700;text-align:center}
+main{padding-block:28px 56px}
+h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(22px,3.2vw,32px)}
+h2{font-size:16px}
+h3{font-size:12px;margin:0;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.lead{color:var(--muted);margin:8px 0 0;max-width:68ch}
+
+.products{display:flex;gap:10px;margin-top:20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.prod{font:inherit;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:10px 16px 10px 10px;cursor:pointer;flex:0 0 auto;text-align:left;transition:border-color .15s,box-shadow .15s}
+.prod:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
+.prod .pi{width:40px;height:40px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink)}
+.prod .pi svg{width:24px;height:24px}
+.prod .pt{display:flex;flex-direction:column;line-height:1.3}
+.prod b{font-size:14px;font-weight:700}
+.prod span.pr{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prod[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.prod[aria-pressed="true"] .pi{background:var(--ink);color:#fff}
+
+.studio{display:grid;grid-template-columns:280px minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:1100px){.studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools{grid-column:1 / -1;order:3}}
+@media (max-width:760px){.studio{grid-template-columns:minmax(0,1fr)}.view3d{order:-1}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.tools{display:flex;flex-direction:column;gap:0;padding:0}
+.tools section{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-top:1px solid var(--line)}
+.tools section:first-child{border-top:0}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:inherit;font-weight:700;border:1px solid var(--ink);border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--ink);color:#fff;font-size:14px;transition:background .15s,border-color .15s}
+.btn:hover{background:#1f2937}
+.btn.ghost{background:var(--surface);color:var(--fg);border-color:var(--line-2)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.small{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.danger{background:var(--surface);color:var(--bad);border-color:var(--line-2)}
+.btn.danger:hover{background:var(--bad-soft)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.grow{flex:1 1 auto;text-align:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.partbar{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{font:inherit;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 10px 4px 5px;cursor:pointer}
+.pchip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.pchip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pchip.reset{color:var(--muted);padding-left:10px}
+.sw{width:30px;height:30px;border-radius:50%;border:1px solid rgba(15,23,42,.15);cursor:pointer;padding:0;transition:transform .12s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.layers{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto}
+.layer{display:flex;gap:10px;align-items:center;font:inherit;font-size:13px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:7px 9px;cursor:pointer;min-width:0}
+.layer:hover{background:var(--surface-2)}
+.layer[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.layer .lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.layer small{color:var(--muted)}
+.layer img,.layer b{width:30px;height:30px;object-fit:contain;background:var(--surface-2);border-radius:7px;display:grid;place-items:center;flex:0 0 auto}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.range{display:flex;align-items:center;gap:10px}
+.range input{flex:1}
+.range output{min-width:52px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--ink);box-shadow:none}
+input[type=color]{padding:3px;height:38px;width:56px}
+textarea{resize:vertical;min-height:64px}
+.muted{color:var(--muted);font-size:13px}
+
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:var(--r);position:relative;overflow:hidden;padding:12px 0 34px}
+.stage canvas{display:block;margin:0 auto;max-width:100%;touch-action:none;cursor:default}
+.stage .hint{position:absolute;left:14px;bottom:10px;color:var(--stage-fg);font-size:12px;pointer-events:none}
+.view3d{border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(110% 80% at 50% 25%,var(--view-a),var(--view-b));position:relative;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.view3d canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.view3d .vbar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:2px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.view3d .vbar button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer}
+.view3d .vbar button:hover{background:var(--surface-2)}
+.view3d .vbar button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.view3d .badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.view3d .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.view3d .msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--fg)}
+
+.order-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media (max-width:860px){.order-wrap{grid-template-columns:minmax(0,1fr)}}
+.sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:460px){.sizes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sizes .f{align-items:stretch;text-align:center}
+.sizes label{font-weight:700;color:var(--fg)}
+.sizes input{text-align:center;padding:9px 4px;font-weight:600}
+.sum{display:flex;flex-direction:column;gap:8px;margin-top:16px;font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.sum .row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.sum .row span:first-child{color:var(--muted)}
+.sum .total{border-top:1px solid var(--line-2);padding-top:10px;font-weight:800;font-size:19px}
+.sum .total span:first-child{color:var(--fg)}
+form{display:flex;flex-direction:column;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+.err{color:var(--bad);font-size:13px}
+.err:empty{display:none}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.pay label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--fg)}
+.pay label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pay input{width:auto;accent-color:var(--ink);box-shadow:none}
+#submitBtn{padding:13px 18px;font-size:15px}
+.notice{border-radius:12px;padding:12px 16px;background:var(--info-soft);color:var(--fg);font-size:14px}
+.notice.bad{background:var(--bad-soft)}
+.viewing{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-new{background:var(--info-soft);color:var(--info)}
+.s-conf{background:var(--warn-soft);color:var(--warn)}
+.s-print{background:#f3eefe;color:#6d28d9}
+.s-ship{background:var(--surface-2);color:var(--fg)}
+.s-done{background:var(--ok-soft);color:var(--ok)}
+.s-cancel{background:var(--bad-soft);color:var(--bad)}
+.olist{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.order{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;box-shadow:var(--shadow)}
+@media (max-width:480px){.order{grid-template-columns:minmax(0,1fr)}}
+.order .pv{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--surface-2);max-width:100%;border:1px solid var(--line)}
+.order .info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.order .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.order .meta{color:var(--muted);font-size:13px;display:flex;gap:4px 14px;flex-wrap:wrap}
+.chip-swatch{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(15,23,42,.15);vertical-align:-1px;margin-right:4px}
+.mono{font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--display);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.chip{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{background:var(--surface-2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;border:1px dashed var(--line-2);border-radius:12px;background:var(--surface)}
+.catlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}
+.catitem{display:flex;flex-direction:column;gap:12px}
+.catitem .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.catitem.off{opacity:.6}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.chk input{width:auto;accent-color:var(--ink);box-shadow:none}
+.glbbox{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line-2);border-radius:10px;padding:12px;background:var(--surface-2)}
+.ptable{width:100%;border-collapse:collapse;min-width:440px;font-size:13px}
+.ptable th,.ptable td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.ptable th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ptable input{padding:5px 7px}
+code{font-size:12px;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.rwide{grid-column:1 / -1}
+.chartbox{overflow-x:auto}
+.chartbox svg{display:block;width:100%;min-width:520px;height:auto}
+.chartbox text{fill:var(--muted);font-size:11px;font-family:var(--body)}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.rbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.rbar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar .tr{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.rbar .fl{height:100%;background:var(--accent);border-radius:4px}
+.rbar .vl{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;white-space:nowrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(15,23,42,.25)}
+footer{color:var(--muted);font-size:13px;padding-block:24px;border-top:1px solid var(--line);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== catalog look: dark chrome, light content ===== */
+header{background:var(--dark);border-bottom:0;backdrop-filter:none}
+body::before{background:var(--dark)}
+.bar{padding-block:0;min-height:56px;gap:20px}
+.brand{color:#fff;flex:0 0 auto;width:max-content;max-width:none;font-weight:800;font-size:18px}
+#shopName{overflow:visible}
+.brand .dot{background:var(--accent);border-radius:50%}
+nav{background:transparent;padding:0;border-radius:0;gap:0;margin-left:12px;align-self:stretch}
+nav button{color:var(--dark-fg);border-radius:0;padding:0 18px;height:100%;min-height:56px;font-size:14px}
+nav button:hover{color:#fff;background:var(--dark-2)}
+nav button[aria-selected="true"]{background:var(--dark-3);color:#fff;box-shadow:inset 0 -3px 0 var(--accent)}
+.tbr{margin-left:auto;display:flex;align-items:center;gap:16px;order:5}
+.acct{order:0;color:#fff}
+.acct .av{background:var(--dark-3);color:#fff;border-color:var(--dark-line)}
+.acct .role{color:var(--dark-mute)}
+.bell{position:relative;border:0;background:transparent;color:var(--dark-fg);cursor:pointer;padding:6px;display:grid;place-items:center}
+.bell:hover{color:#fff}
+.bell svg{width:22px;height:22px}
+.bell .bn{position:absolute;top:-2px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e53e3e;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+main.wrap{max-width:none;padding:0}
+main>section:not(.shop){max-width:1440px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+@media (max-width:760px){nav button{padding:0 12px;min-height:48px}.bar{min-height:48px}}
+@media (max-width:760px){.bar{flex-wrap:wrap;gap:0 12px;padding-top:8px}nav{margin-left:0;order:6;flex:1 0 100%;width:100%;max-width:none;overflow-x:auto;flex-wrap:nowrap;border-top:1px solid var(--dark-line)}nav button{min-height:44px;flex:1 0 auto;white-space:nowrap}.tbr{order:2}.brand{font-size:16px;min-height:40px}}
+.panel,.order,.stat{box-shadow:0 1px 2px rgba(0,0,0,.06);border-color:var(--line)}
+.btn{background:var(--accent);border-color:var(--accent);border-radius:3px}
+.btn:hover{background:#157dbd}
+.btn.green{background:var(--green);border-color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.btn.green:hover{background:var(--green-d)}
+.btn.ghost,.btn.danger{border-radius:3px}
+.chip{border-radius:3px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+footer{background:var(--dark);color:var(--dark-mute);border-top:0;text-align:center}
+.prod,.layer,input,select,textarea,.pay label,.sum,.stage,.view3d,.empty{border-radius:4px}
+.prod[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.prod[aria-pressed="true"] .pi{background:var(--accent)}
+.crumb{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;margin-bottom:10px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.crumb:hover{text-decoration:underline}
+
+/* shop page */
+.shop{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.side{background:var(--dark-2);color:var(--dark-fg);font-size:13px;padding-bottom:24px}
+.side-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--dark-line)}
+.side-h b{color:#fff;letter-spacing:.06em;font-size:12px}
+.side-h button,.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:0}
+.side-s{padding:14px 18px;border-bottom:1px solid var(--dark-line)}
+.side input[type=search],.side input[type=number]{background:var(--dark-3);border:1px solid var(--dark-line);color:#fff;border-radius:3px;padding:8px 10px}
+.side input::placeholder{color:var(--dark-mute)}
+.side details{border-bottom:1px solid var(--dark-line)}
+.side summary{list-style:none;cursor:pointer;padding:13px 18px;font-weight:700;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--dark-mute);border-bottom:2px solid var(--dark-mute);transform:rotate(-45deg);transition:transform .15s}
+.side details[open] summary::after{transform:rotate(45deg)}
+.side .fbody{padding:0 18px 14px;display:flex;flex-direction:column;gap:8px}
+.side label.ck{display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--dark-fg)}
+.side label.ck:hover{color:#fff}
+.side label.ck input{width:15px;height:15px;accent-color:var(--accent);box-shadow:none}
+.side label.ck .cnt{margin-left:auto;color:var(--dark-mute);font-variant-numeric:tabular-nums}
+.side .sq{width:12px;height:12px;border:1px solid rgba(255,255,255,.25)}
+.fscroll{max-height:170px;overflow:auto;scrollbar-width:thin}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--dark-line);background:var(--dark-3);color:var(--dark-fg);border-radius:3px;padding:5px 10px;cursor:pointer}
+.fchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.prange{position:relative;height:22px;margin-top:4px}
+.prange input{position:absolute;inset:0;width:100%;pointer-events:none;background:none;accent-color:var(--accent)}
+.prange input::-webkit-slider-thumb{pointer-events:auto}
+.prange input::-moz-range-thumb{pointer-events:auto}
+.pvals{display:flex;justify-content:space-between;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.shop-main{padding:0 24px 40px;min-width:0}
+.tool1{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.tool1 .found{font-size:14px;color:var(--fg);letter-spacing:.02em}
+.tool1 .found b{font-weight:800}
+.tool2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sorter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.sorter select{width:auto;padding:6px 10px;background:#fff}
+.vbtn{width:34px;height:34px;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--muted);border-radius:3px}
+.vbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.vbtn svg{width:16px;height:16px}
+.tag{width:12px;height:12px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.t-new{background:#f2b705}
+.t-sale{background:var(--green)}
+.t-soldout{background:#e04848}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.pcard{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);position:relative;transition:box-shadow .15s,transform .15s}
+.pcard:hover{box-shadow:0 8px 24px rgba(0,0,0,.12);transform:translateY(-2px)}
+.pcard>button{all:unset;display:flex;flex-direction:column;cursor:pointer;width:100%;height:100%;box-sizing:border-box}
+.pcard>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pimg{aspect-ratio:1/1;display:grid;place-items:center;background:#fff;overflow:hidden;max-width:100%}
+.pimg img{width:100%;height:100%;object-fit:contain}
+.pimg .ph{width:42%;color:#c4ccd5}
+.pcard .tag{position:absolute;top:12px;right:12px}
+.pinfo{padding:12px 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end}
+.pname{color:var(--accent);font-weight:700;font-size:14px;grid-column:1 / -1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcat{color:var(--muted);font-size:12px;line-height:1.6}
+.pdots{display:flex;gap:3px;margin-top:4px}
+.pdots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.pprice{color:var(--green);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}
+.pprice s{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.pcard.out .pimg{opacity:.5}
+.pgrid.list{grid-template-columns:1fr;gap:10px}
+.pgrid.list .pcard>button{flex-direction:row;align-items:center}
+.pgrid.list .pimg{width:120px;flex:0 0 120px}
+.pgrid.list .pinfo{flex:1;padding:12px 20px}
+.pgrid.list .pdesc{display:block}
+.pdesc{display:none;grid-column:1 / -1;color:var(--muted);font-size:13px}
+.ftoggle{display:none}
+@media (max-width:860px){.shop{grid-template-columns:minmax(0,1fr)}.side{display:none}.shop.fopen .side{display:block}.ftoggle{display:inline-flex}.shop-main{padding:0 16px 32px}.pgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
+</style>
+
+<header><div class="wrap bar">
+  <div class="brand"><span class="dot" aria-hidden="true"></span><span id="shopName">Захиалгын Дэлгүүр</span></div>
+  <nav role="tablist">
+    <button role="tab" id="tab-shop" aria-selected="true" data-view="shop">Бүтээгдэхүүн</button>
+    <button role="tab" id="tab-studio" aria-selected="false" data-view="studio">Загвар хийх</button>
+    <button role="tab" id="tab-mine" aria-selected="false" data-view="mine">Миний захиалга <span class="count" id="mineCount" hidden>0</span></button>
+    <button role="tab" id="tab-admin" aria-selected="false" data-view="admin" hidden>Удирдлага <span class="count" id="newCount" hidden>0</span></button>
+  </nav>
+  <div class="tbr"><button class="bell" id="bell" hidden aria-label="Шинэ захиалга"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bn" id="bellN"></span></button><div class="acct" id="acct" hidden></div></div>
+</div></header>
+
+<main class="wrap">
+<!-- STUDIO -->
+<section id="view-shop" class="shop">
+  <aside class="side" id="side" aria-label="Шүүлтүүр">
+    <div class="side-h"><b>ШҮҮЛТҮҮР</b><button id="fClear">Цэвэрлэх</button></div>
+    <div class="side-s"><input type="search" id="fq" placeholder="Хайх үг" aria-label="Хайх үг"></div>
+    <details open><summary>Төрөл</summary><div class="fbody" id="fBase"></div></details>
+    <details open><summary>Өнгө</summary><div class="fbody fscroll" id="fColor"></div></details>
+    <details open><summary>Хэмжээ</summary><div class="fbody"><div class="fchips" id="fSize"></div></div></details>
+    <details open><summary>Үнийн хязгаар</summary><div class="fbody"><div class="pvals"><span id="pMinV"></span><span id="pMaxV"></span></div>
+      <div class="prange"><input type="range" id="pMin" aria-label="Доод үнэ"><input type="range" id="pMax" aria-label="Дээд үнэ"></div></div></details>
+    <details open><summary>Төлөв</summary><div class="fbody" id="fTag"></div></details>
+  </aside>
+  <div class="shop-main">
+    <div class="tool1"><div class="found"><b id="fCount">0</b> БҮТЭЭГДЭХҮҮН ОЛДЛОО</div>
+      <div class="btns"><button class="btn ghost ftoggle" id="fToggle">Шүүлтүүр</button><button class="btn green" id="goStudio"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Өөрийн загвар бүтээх</button></div></div>
+    <div class="tool2">
+      <div class="legend"><span><i class="tag t-sale"></i>Хямдралтай</span><span><i class="tag t-new"></i>Шинэ</span><span><i class="tag t-soldout"></i>Түр дууссан</span></div>
+      <div class="sorter"><label for="fSort">Эрэмбэлэх:</label><select id="fSort"><option value="order">Санал болгох</option><option value="name">Нэр</option><option value="pa">Үнэ ↑</option><option value="pd">Үнэ ↓</option></select>
+        <span>Харагдац:</span><button class="vbtn" id="vGrid" aria-pressed="true" aria-label="Хүснэгтээр"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg></button><button class="vbtn" id="vList" aria-pressed="false" aria-label="Жагсаалтаар"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="3"/><rect x="1" y="7" width="14" height="3"/><rect x="1" y="12" width="14" height="3"/></svg></button></div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section id="view-studio" hidden>
+  <button class="crumb" id="backShop">← Бүх бүтээгдэхүүн</button>
+  <h1 id="heroTitle">Өөрийн загвараа бүтээ</h1>
+  <p class="lead" id="heroText">Бүтээгдэхүүнээ сонгоод зураг, текстээ хэв дээр байрлуулж, 3D-ээр шалгаад захиалгаа илгээнэ үү.</p>
+  <div class="products" id="products" role="group" aria-label="Бүтээгдэхүүн"></div>
+  <p class="muted" id="prodDesc" style="margin:8px 0 0" hidden></p>
+  <div class="viewing notice" id="viewingBar" hidden>
+    <span id="viewingText"></span>
+    <span class="btns"><span id="printBtns" class="btns"></span><button class="btn ghost small" id="exitViewing">Хаах</button></span>
+  </div>
+
+  <div class="studio">
+    <aside class="panel tools" aria-label="Хэрэгслүүд">
+      <section>
+        <h3>Нэмэх</h3>
+        <div class="btns">
+          <label class="btn grow" for="fileInput" style="text-align:center">Зураг оруулах</label>
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          <button class="btn ghost grow" id="addText">Текст нэмэх</button>
+        </div>
+        <span class="muted">PNG (тунгалаг дэвсгэртэй) зураг хамгийн сайн хэвлэгдэнэ.</span>
+      </section>
+      <section>
+        <h3>Өнгө</h3>
+        <div class="partbar" id="partBar" hidden></div>
+        <div class="swatches" id="swatches"></div>
+      </section>
+      <section>
+        <h3>Давхаргууд</h3>
+        <div class="layers" id="layerList"></div>
+      </section>
+      <section id="selPanel" hidden>
+        <h3>Сонгосон зүйл</h3>
+        <div class="f" id="textRow"><label for="txtInput">Текст</label><textarea id="txtInput" rows="2"></textarea></div>
+        <div class="two" id="fontRow">
+          <div class="f"><label for="fontSel">Фонт</label><select id="fontSel"></select></div>
+          <div class="f"><label for="txtColor">Өнгө</label><input type="color" id="txtColor" value="#ffffff"></div>
+        </div>
+        <div class="f"><span class="lbl">Өргөн</span><div class="range"><input type="range" id="wRange" min="2" max="55" step="0.5" aria-label="Өргөн"><output id="wOut"></output></div></div>
+        <div class="f"><span class="lbl">Эргэлт</span><div class="range"><input type="range" id="rRange" min="-180" max="180" step="1" aria-label="Эргэлт"><output id="rOut"></output></div></div>
+        <div class="btns">
+          <button class="btn ghost small" id="bMirror">Толин</button>
+          <button class="btn ghost small" id="bCenter">Голлуулах</button>
+          <button class="btn ghost small" id="bCopy">Хуулах</button>
+          <button class="btn ghost small" id="bFront">Дээш гаргах</button>
+          <button class="btn danger small" id="bDelete">Устгах</button>
+        </div>
+        <span class="lbl">Байрлуулах</span>
+        <div class="btns" id="presets"></div>
+      </section>
+    </aside>
+
+    <div class="stage" id="stage">
+      <canvas id="flat" aria-label="Бүтээгдэхүүний хэв"></canvas>
+      <span class="hint">Чирж зөөнө · буланг нь чирж томруулна · дугуйг чирж эргүүлнэ</span>
+    </div>
+
+    <div class="view3d" id="view3d">
+      <span class="badge">3D · Шууд харагдац</span>
+      <div class="msg" id="msg3d" hidden></div>
+      <div class="vbar" role="group" aria-label="Харах өнцөг">
+        <button data-v="front">Урд</button><button data-v="side">Хажуу</button><button data-v="back">Ар</button><button data-v="spin" id="spinBtn" aria-pressed="false">Эргүүлэх</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-wrap" id="orderWrap">
+    <div class="panel">
+      <h2>Хэмжээ ба тоо ширхэг</h2>
+      <p class="muted" style="margin:4px 0 12px">Хэмжээ тус бүрээр хэдэн ширхэг авахаа оруулна уу.</p>
+      <div class="sizes" id="sizes"></div>
+      <div class="sum" id="sum"></div>
+    </div>
+    <div class="panel">
+      <h2>Хүргэлтийн мэдээлэл</h2>
+      <form id="orderForm" novalidate style="margin-top:12px">
+        <div class="two">
+          <div class="f"><label for="cName">Нэр</label><input id="cName" autocomplete="name" placeholder="Жишээ: Бат-Эрдэнэ"></div>
+          <div class="f"><label for="cPhone">Утас</label><input id="cPhone" inputmode="numeric" autocomplete="tel" placeholder="8 оронтой" maxlength="8"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="cDistrict">Дүүрэг / аймаг</label>
+            <select id="cDistrict"><option value="">Сонгох</option>
+              <option>Баянгол</option><option>Баянзүрх</option><option>Сүхбаатар</option><option>Сонгинохайрхан</option>
+              <option>Хан-Уул</option><option>Чингэлтэй</option><option>Налайх</option><option>Багануур</option><option>Багахангай</option><option>Орон нутаг</option>
+            </select></div>
+          <div class="f"><label for="cKhoroo">Хороо</label><input id="cKhoroo" placeholder="Жишээ: 15-р хороо"></div>
+        </div>
+        <div class="f"><label for="cAddress">Дэлгэрэнгүй хаяг</label><textarea id="cAddress" placeholder="Байр, орц, давхар, тоот"></textarea></div>
+        <div class="f"><span class="lbl">Төлбөр</span>
+          <div class="pay">
+            <label><input type="radio" name="pay" id="payTransfer" value="Дансаар шилжүүлэх" checked> Дансаар шилжүүлэх</label>
+            <label><input type="radio" name="pay" id="payQpay" value="QPay"> QPay</label>
+            <label><input type="radio" name="pay" id="payCash" value="Бэлнээр (хүргэлтээр)"> Бэлнээр, хүргэлт ирэхэд</label>
+          </div></div>
+        <div class="f"><label for="cNote">Нэмэлт тайлбар</label><textarea id="cNote" placeholder="Хэвлэлийн хүсэлт, хүргэх цаг гэх мэт"></textarea></div>
+        <div class="err" id="formErr" role="alert"></div>
+        <button class="btn" id="submitBtn" type="submit">Захиалга илгээх</button>
+        <div class="muted" id="accessNote" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MY ORDERS -->
+<section id="view-mine" hidden>
+  <h1>Миний захиалгууд</h1>
+  <p class="lead">Илгээсэн захиалгууд болон тэдгээрийн төлөв.</p>
+  <div id="bankBox" class="notice" style="margin-top:16px" hidden></div>
+  <div class="olist" id="mineList"></div>
+</section>
+
+<!-- ADMIN -->
+<section id="view-admin" hidden>
+  <h1>Удирдлага</h1>
+  <p class="lead">Захиалгуудыг хянаж, загварыг 3D-ээр нээж, хэвлэх файлыг татна. Үнэ, дансны мэдээллээ тохируулна.</p>
+  <div class="stats" id="stats"></div>
+  <div class="filters">
+    <button class="chip" aria-pressed="true" data-sub="orders" id="sub-orders">Захиалгууд</button>
+    <button class="chip" aria-pressed="false" data-sub="products" id="sub-products">Бүтээгдэхүүн</button>
+    <button class="chip" aria-pressed="false" data-sub="report" id="sub-report">Тайлан</button>
+    <button class="chip" aria-pressed="false" data-sub="settings" id="sub-settings">Тохиргоо</button>
+  </div>
+  <div id="adm-orders">
+    <div class="filters" id="statusFilters"></div>
+    <div class="olist" id="adminList"></div>
+  </div>
+  <div id="adm-products" hidden>
+    <p class="lead" style="margin-top:14px">Бүтээгдэхүүн нэмэх, засах, нуух. «3D загвар» нь бэлэн загвар эсвэл өөрийн .glb файл байж болно. Өөрчлөлтөө «Хадгалах» товчоор хадгална.</p>
+    <div class="catlist" id="catList"></div>
+    <div class="btns" style="margin-top:12px;align-items:center"><button class="btn ghost" id="catAdd">+ Шинэ бүтээгдэхүүн</button><button class="btn" id="catSave">Хадгалах</button><span class="muted" id="catMsg"></span></div>
+  </div>
+  <div id="adm-report" hidden>
+    <div class="filters" id="periodBar">
+      <button class="chip" data-per="7" aria-pressed="false">7 хоног</button><button class="chip" data-per="30" aria-pressed="true">30 хоног</button>
+      <button class="chip" data-per="90" aria-pressed="false">90 хоног</button><button class="chip" data-per="0" aria-pressed="false">Бүгд</button>
+      <button class="btn ghost small" id="csvBtn">CSV татах</button>
+    </div>
+    <div class="stats" id="rKpi"></div>
+    <div class="rgrid">
+      <div class="panel rwide"><h2>Өдрийн борлуулалт</h2><p class="muted" id="rDayNote" style="margin:2px 0 8px"></p><div class="chartbox" id="rDays"></div></div>
+      <div class="panel"><h2>Бүтээгдэхүүнээр</h2><div class="bars" id="rProd"></div></div>
+      <div class="panel"><h2>Захиалгын төлөв</h2><div class="bars" id="rStatus"></div></div>
+      <div class="panel"><h2>Хэмжээ</h2><div class="bars" id="rSize"></div></div>
+      <div class="panel"><h2>Өнгө</h2><div class="bars" id="rColor"></div></div>
+      <div class="panel"><h2>Дүүрэг / аймаг</h2><div class="bars" id="rDist"></div></div>
+      <div class="panel"><h2>Төлбөрийн хэлбэр</h2><div class="bars" id="rPay"></div></div>
+    </div>
+  </div>
+  <div id="adm-settings" hidden>
+    <form id="settingsForm" class="panel" style="max-width:640px;margin-top:16px">
+      <div class="f"><label for="sName">Дэлгүүрийн нэр</label><input id="sName"></div>
+      <div class="f"><label for="sTitle">Гарчиг</label><input id="sTitle"></div>
+      <div class="f"><label for="sText">Тайлбар текст</label><textarea id="sText"></textarea></div>
+      <p class="muted" style="margin:0">Бүтээгдэхүүн бүрийн үнийг «Бүтээгдэхүүн» хэсгээс тохируулна.</p>
+      <div class="f"><label for="sPrint">Хэвлэлт, нэг хэсэгт (₮)</label><input id="sPrint" inputmode="numeric"></div>
+      <div class="two">
+        <div class="f"><label for="sFee">Хүргэлтийн төлбөр (₮)</label><input id="sFee" inputmode="numeric"></div>
+        <div class="f"><label for="sFree">Үнэгүй хүргэх доод дүн (₮)</label><input id="sFree" inputmode="numeric"></div>
+      </div>
+      <div class="f"><label for="sBank">Дансны мэдээлэл</label><textarea id="sBank"></textarea></div>
+      <div class="f"><label for="sPhone">Холбоо барих утас</label><input id="sPhone"></div>
+      <button class="btn" type="submit">Хадгалах</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap" id="footText">Захиалгын Дэлгүүр</div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => (Math.round(n)||0).toLocaleString("en-US").replace(/,/g," ") + "₮";
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rid = () => Math.random().toString(36).slice(2,10);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, D2R=Math.PI/180;
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2800);}
+
+/* ================= product models ================= */
+// ellipse perimeter (Ramanujan) for tube radius r flattened by f
+const perim=(r,f)=>{const a=r,b=r*f,h=((a-b)/(a+b))**2;return Math.PI*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h)));};
+function pathTaper(w,h,f){const L=[],R=[];for(let i=0;i<=24;i++){const v=i/24,r=f(v);L.push([(1-r)*w/2,v*h]);R.push([w-(1-r)*w/2,v*h]);}
+  return "M"+L.concat(R.reverse()).map(p=>p[0].toFixed(2)+" "+p[1].toFixed(2)).join(" L")+" Z";}
+function pathDepth(w,h,f){const P=[[0,0],[w,0]];for(let i=24;i>=0;i--){const u=i/24;P.push([u*w,f(u)*h]);}
+  return "M"+P.map(p=>p[0].toFixed(2)+" "+p[1].toFixed(2)).join(" L")+" Z";}
+function tubePiece(name,r0,r1,f,len){const w=Math.round(perim(r0,f));const t=v=>lerp(1,r1/r0,v);return {name,w,h:len,taper:t,path:pathTaper(w,len,t),wrap:true};}
+
+const TEE={W:53,H:73,depth:12.5,sl:{r0:8,r1:7,f:.72,len:21,angle:40,top:[21,60.5],slant:3}};
+const HOOD={W:56,H:70,depth:14,sl:{r0:10.5,r1:5.6,f:.8,len:56,angle:58,top:[18.5,56.5],slant:3.5}};
+const VEST={W:56,H:70,depth:14};
+const LEG={r0:10.8,r1:6.6,f:.85,len:100};
+const CAP={R:9.5,zs:1.12,H:11.5,tmax:82*D2R};
+const capTaper=v=>Math.cos((1-v)*CAP.tmax);
+const brimDepth=u=>Math.pow(Math.cos(lerp(-80,80,u)*D2R*0.9),0.6);
+
+const teeFront="M19 1.5 L4 5 Q6 16 1 23 L1 73 L52 73 L52 23 Q47 16 49 5 L34 1.5 C33 10 20 10 19 1.5 Z";
+const teeBack ="M19 1.5 L4 5 Q6 16 1 23 L1 73 L52 73 L52 23 Q47 16 49 5 L34 1.5 C32 4.5 21 4.5 19 1.5 Z";
+const hdFront ="M18 1 L3 6 Q5 18 1 24 L1 70 L55 70 L55 24 Q51 18 53 6 L38 1 C36 8 20 8 18 1 Z";
+const hdBack  ="M18 1 L3 6 Q5 18 1 24 L1 70 L55 70 L55 24 Q51 18 53 6 L38 1 C36 3 20 3 18 1 Z";
+const VARM=[[7,4],[10,20],[3,30]];
+const vFront="M18 1 L7 4 Q10 20 3 30 L3 70 L53 70 L53 30 Q46 20 49 4 L38 1 C36 8 20 8 18 1 Z";
+const vBack ="M18 1 L7 4 Q10 20 3 30 L3 70 L53 70 L53 30 Q46 20 49 4 L38 1 C36 3 20 3 18 1 Z";
+
+// Real hoodie model (hoodie.obj, published beside the page). UV rects in image coords (x right, y down), 0..1.
+// Real garment models (published beside the page). Rects are UV regions in image coords (x right, y down), 0..1.
+const px=(a,n)=>a.map(v=>+(v/n).toFixed(4));
+const MODELS={
+  male:{url:"hoodie-model.json",ready:false,failed:false,
+    rects:{front:px([5,940,395,1395],1400),back:px([400,955,760,1395],1400),rs:px([400,515,718,950],1400),ls:px([400,70,705,512],1400)},island:{},
+    parts:{hood:[[1028,340,1228,645],[1028,650,1235,955]],pocket:[[1080,955,1297,1105]],hem:[[1025,95,1388,340]],cuffs:[[5,5,140,45],[400,18,557,70],[1148,32,1307,78],[1235,600,1380,645]],
+      lining:[[5,45,360,490],[5,490,395,940],[720,515,1025,950],[760,965,1078,1395],[720,215,937,512],[1080,1108,1307,1395],[720,65,937,212]],cords:[[720,48,822,66],[935,48,1037,66]]},n:1400},
+  zip:{url:"zip-hoodie-model.json",ready:false,failed:false,
+    rects:{front:px([393,486,814,930],1000),back:px([4,401,394,870],1000),rs:px([286,11,609,409],1000),ls:px([6,11,324,404],1000)},island:{rs:true,ls:true},
+    parts:{hood:[[590,30,780,395],[790,10,990,270],[765,270,965,530]],pocket:[[815,605,965,760],[810,775,960,925]],hem:[[10,930,684,994],[688,928,927,992],[928,928,972,994]],
+      cuffs:[[6,866,364,934]],zip:[[964,280,996,994]],cords:[[382,413,567,477]]},n:1000}};
+for(const m of Object.values(MODELS)) for(const k in m.parts) m.parts[k]=m.parts[k].map(r=>px(r,m.n));
+const PART_LABELS={front:"Урд тал",back:"Ар тал",rs:"Баруун ханцуй",ls:"Зүүн ханцуй",hood:"Капюшон",pocket:"Халаас",hem:"Доод ребазан",cuffs:"Ханцуйн ребазан",lining:"Доторлогоо",cords:"Оосор",zip:"Цахилгаан"};
+const PART_DEFAULT={hem:c=>shade(c,.9),cuffs:c=>shade(c,.9),lining:(c,d)=>shade((d&&d.parts&&d.parts.hood)||c,.9),cords:()=>"#eeeeec",zip:()=>"#2b2e33"};
+const objPiece=(mid,k,name,w,ox,oy)=>{ const r=MODELS[mid].rects[k], h=+(w*(r[3]-r[1])/(r[2]-r[0])).toFixed(1); return {name,w,h,path:`M0 0 L${w} 0 L${w} ${h} L0 ${h} Z`,ox,oy,uv:r,key:k,model:mid}; };
+const OBJ_PIECE_SETS=[];
+const hoodiePieces=(oy)=>{ const set={front:objPiece("male","front","Урд тал",56,2,oy),back:objPiece("male","back","Ар тал",54,64,oy),
+  rs:objPiece("male","rs","Баруун ханцуй",48,2,oy+84),ls:objPiece("male","ls","Зүүн ханцуй",48,64,oy+84)}; OBJ_PIECE_SETS.push(set); return set; };
+const zipPieces=(oy)=>{ const set={front:objPiece("zip","front","Урд тал",56,2,oy),back:objPiece("zip","back","Ар тал",54,64,oy),
+  rs:objPiece("zip","rs","Баруун ханцуй",50,2,oy+84),ls:objPiece("zip","ls","Зүүн ханцуй",50,64,oy+84)}; OBJ_PIECE_SETS.push(set); return set; };
+const zipPresets=[{l:"Цээж (цахилгаанаар)",p:"front",x:28,y:20,w:30},{l:"Зүүн цээж лого",p:"front",x:40,y:16,w:8},{l:"Баруун цээж лого",p:"front",x:16,y:16,w:8},
+  {l:"Ар тал",p:"back",x:27,y:28,w:32},{l:"Арын дээд",p:"back",x:27,y:12,w:22},{l:"Баруун ханцуй",p:"rs",x:25,y:24,w:9},{l:"Зүүн ханцуй",p:"ls",x:25,y:24,w:9}];
+const pantsPieces=(oy)=>({
+  pr:{...tubePiece("Баруун хөл",LEG.r0,LEG.r1,LEG.f,LEG.len),ox:2,oy:oy},
+  pl:{...tubePiece("Зүүн хөл",LEG.r0,LEG.r1,LEG.f,LEG.len),ox:69,oy:oy}});
+const hoodiePresets=[{l:"Цээж",p:"front",x:28,y:24,w:28},{l:"Зүүн цээж лого",p:"front",x:39,y:19,w:8},{l:"Баруун цээж лого",p:"front",x:17,y:19,w:8},
+  {l:"Ар тал",p:"back",x:27,y:28,w:32},{l:"Арын дээд",p:"back",x:27,y:13,w:22},{l:"Баруун ханцуй",p:"rs",x:24,y:26,w:9},{l:"Зүүн ханцуй",p:"ls",x:24,y:26,w:9}];
+const pantsPresets=[{l:"Баруун гуя",p:"pr",x:31.5,y:22,w:11},{l:"Зүүн гуя",p:"pl",x:31.5,y:22,w:11},{l:"Зүүн шилбэ",p:"pl",x:31.5,y:78,w:8},{l:"Хажуу бичиг",p:"pl",x:47,y:45,w:7}];
+
+let settings={name:"Захиалгын Дэлгүүр",title:"Өөрийн загвараа бүтээ",text:"",prices:{},printPrice:8000,fee:5000,freeOver:150000,bank:"",phone:""};
+const BASES={
+  tshirt:{name:"Футболк",price:25000,sizes:["S","M","L","XL","2XL","3XL"],world:{w:122,h:126},cam:{dist:300,cy:40,rot:-0.45},
+    pieces:{
+      rs:{...tubePiece("Баруун ханцуй",TEE.sl.r0,TEE.sl.r1,TEE.sl.f,TEE.sl.len),ox:5,oy:4},
+      ls:{...tubePiece("Зүүн ханцуй",TEE.sl.r0,TEE.sl.r1,TEE.sl.f,TEE.sl.len),ox:71,oy:4},
+      front:{name:"Урд тал",w:53,h:73,path:teeFront,ox:3,oy:40},
+      back:{name:"Ар тал",w:53,h:73,path:teeBack,ox:66,oy:40}},
+    presets:[{l:"Цээж",p:"front",x:26.5,y:27,w:26},{l:"Зүүн цээж лого",p:"front",x:36.5,y:20,w:9},{l:"Урд доод",p:"front",x:26.5,y:56,w:30},
+      {l:"Ар тал",p:"back",x:26.5,y:32,w:32},{l:"Арын хүзүү",p:"back",x:26.5,y:9,w:8},{l:"Баруун ханцуй",p:"rs",x:22,y:10,w:10},{l:"Зүүн ханцуй",p:"ls",x:22,y:10,w:10}],
+    sample:[{piece:"front",x:26.5,y:28,w:32,rot:-6,text:"ӨӨРИЙН\nЗАГВАР",font:"Oswald"},{piece:"ls",x:22,y:10,w:10,text:"MGL",font:"Russo One"}]},
+  hoodie:{name:"Худи",price:55000,sizes:["S","M","L","XL","2XL","3XL"],world:{w:122,h:180},cam:{dist:290,cy:33,rot:-0.35},
+    pieces:hoodiePieces(4),presets:hoodiePresets,model:"male",
+    sample:[{piece:"front",x:28,y:24,w:22,text:"УЛААНБААТАР",font:"Russo One"},{piece:"back",x:27,y:26,w:22,text:"2026",font:"Oswald"}]},
+  vest:{name:"Ханцуйгүй худи",price:45000,sizes:["S","M","L","XL","2XL","3XL"],world:{w:122,h:92},cam:{dist:300,cy:40,rot:-0.35},
+    pieces:{front:{name:"Урд тал",w:56,h:70,path:vFront,ox:2,oy:4},back:{name:"Ар тал",w:56,h:70,path:vBack,ox:64,oy:4}},
+    presets:[{l:"Цээж",p:"front",x:28,y:24,w:24},{l:"Зүүн цээж лого",p:"front",x:37,y:18,w:8},{l:"Ар тал",p:"back",x:28,y:30,w:30},{l:"Арын дээд",p:"back",x:28,y:14,w:20}],
+    sample:[{piece:"front",x:28,y:25,w:24,text:"MGL",font:"Russo One"},{piece:"back",x:28,y:30,w:30,text:"ULAANBAATAR",font:"Oswald"}]},
+  pants:{name:"Спорт өмд",price:40000,sizes:["S","M","L","XL","2XL","3XL"],world:{w:134,h:122},cam:{dist:345,cy:53,rot:-0.4},
+    pieces:pantsPieces(4),presets:pantsPresets,
+    sample:[{piece:"pl",x:31.5,y:22,w:11,text:"MGL",font:"Russo One"}]},
+  set:{name:"Хослол (худи + өмд)",price:90000,sizes:["S","M","L","XL","2XL","3XL"],world:{w:134,h:304},cam:{dist:570,cy:92,rot:-0.35},
+    pieces:{...hoodiePieces(4),...pantsPieces(186)},presets:[...hoodiePresets,...pantsPresets],model:"male",
+    sample:[{piece:"front",x:28,y:25,w:26,text:"MONGOLIA",font:"Russo One"},{piece:"pl",x:31.5,y:22,w:11,text:"MGL",font:"Russo One"},{piece:"ls",x:25,y:16,w:9,text:"MGL",font:"Russo One"}]},
+  ziphoodie:{name:"Цахилгаантай худи",price:60000,sizes:["S","M","L","XL","2XL","3XL"],world:{w:122,h:166},cam:{dist:300,cy:36,rot:-0.35},
+    pieces:zipPieces(4),presets:zipPresets,model:"zip",
+    sample:[{piece:"front",x:40,y:16,w:9,text:"MGL",font:"Russo One"},{piece:"back",x:27,y:26,w:34,text:"УЛААНБААТАР",font:"Russo One"}]},
+  cap:{name:"Малгай",price:18000,sizes:["Нэг хэмжээ"],world:{w:83,h:52},cam:{dist:92,cy:4,rot:-0.55,tilt:0.3},
+    pieces:{
+      rside:{name:"Баруун тал",w:14,h:15,taper:capTaper,path:pathTaper(14,15,capTaper),ox:2,oy:4},
+      front:{name:"Урд тал",w:21,h:15,taper:capTaper,path:pathTaper(21,15,capTaper),ox:21,oy:4},
+      lside:{name:"Зүүн тал",w:14,h:15,taper:capTaper,path:pathTaper(14,15,capTaper),ox:47,oy:4},
+      back:{name:"Ар тал",w:14,h:15,taper:capTaper,path:pathTaper(14,15,capTaper),ox:66,oy:4},
+      brim:{name:"Халхавч",w:28,h:7.5,depthFn:brimDepth,path:pathDepth(28,7.5,brimDepth),ox:25,oy:29}},
+    presets:[{l:"Урд төв",p:"front",x:10.5,y:9,w:11},{l:"Урд жижиг лого",p:"front",x:10.5,y:9,w:6},{l:"Баруун тал",p:"rside",x:7,y:10,w:6},
+      {l:"Зүүн тал",p:"lside",x:7,y:10,w:6},{l:"Ар тал",p:"back",x:7,y:9,w:7},{l:"Халхавч",p:"brim",x:14,y:3,w:9}],
+    sample:[{piece:"front",x:10.5,y:9,w:12,text:"MGL",font:"Russo One"}]},
+};
+for(const pk in BASES) for(const k in BASES[pk].pieces){ const P=BASES[pk].pieces[k]; P.p2d=new Path2D(P.path); }
+const COLORS=[{n:"Цагаан",h:"#f4f4f1"},{n:"Хар",h:"#1d1e21"},{n:"Саарал",h:"#9a9da1"},{n:"Хар хөх",h:"#1f2b45"},{n:"Улаан",h:"#8f1d22"},
+  {n:"Ногоон",h:"#2f4a37"},{n:"Элсэн шар",h:"#d9c7a5"},{n:"Цэнхэр",h:"#4f7fb8"},{n:"Ягаан",h:"#e8b7c2"}];
+const colorName=h=>(COLORS.find(c=>c.h===h)||{}).n||h;
+const BASE_NAMES={tshirt:"Футболк",hoodie:"Худи",ziphoodie:"Цахилгаантай худи",vest:"Ханцуйгүй худи",pants:"Спорт өмд",set:"Хослол (худи + өмд)",cap:"Малгай",glb:"Өөрийн 3D загвар (.glb)"};
+const MODEL_CACHE={};
+const ICONS={ziphoodie:"M9 5c0-2.5 6-2.5 6 0l5 3-1.5 12H16v-9M9 5 4 8l1.5 12H8v-9M8 21h8V11M9 5c0 3 6 3 6 0M12 8v13",
+ tshirt:"M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.6 1.5-2 2.5-4 2.5S8.6 4.5 8 3z",
+ hoodie:"M9 5c0-2.5 6-2.5 6 0l5 3-1.5 12H16v-9M9 5 4 8l1.5 12H8v-9M8 21h8V11M9 5c0 3 6 3 6 0M10 15.5h4",
+ vest:"M9 4c0 3 6 3 6 0M9 4 6.5 5.5C7.5 9 6.5 11 5 12v9h14v-9c-1.5-1-2.5-3-1.5-6.5L15 4M10 15.5h4",
+ pants:"M6 3h12l1 18h-5l-2-11-2 11H5z M6 6h12",
+ set:"M8 2 4 4l1 3 2-1v5h10V6l2 1 1-3-4-2c-.7 1-2 1.5-4 1.5S8.7 3 8 2zM7.5 13h9l.5 9h-3.3L12 17l-1.7 5H7z",
+ cap:"M3 15.5c0-5 4-9 9-9s9 4 9 9zM12 6.5V5M21 15.5c0 1.5-2 2.5-5 2.5H3",
+ glb:"M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3 12 12l8.5-4.7M12 12v9.5"};
+const icon=b=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICONS[b]||ICONS.glb}"/></svg>`;
+let PRODUCTS={}, catalog=null;
+function defaultCatalog(){ return Object.keys(BASES).map(k=>({id:k,base:k,name:BASES[k].name,price:(settings.prices&&+settings.prices[k])||(k==="tshirt"&&+settings.basePrice)||BASES[k].price,sizes:BASES[k].sizes,colors:COLORS.map(c=>c.h),desc:"",tag:k==="vest"?"new":"",active:true})); }
+function glbProduct(c){ const pcs=((c.model&&c.model.pieces)||[]).filter(p=>p.on!==false), pieces={}, WW=130; let x=2,y=4,rowH=0;
+  pcs.forEach(p=>{ const w=clamp(+p.w||40,2,200),h=clamp(+p.h||50,2,200); if(x+w>WW&&x>2){ x=2; y+=rowH+20; rowH=0; }
+    pieces[p.key]={name:p.name||p.key,w,h,path:`M0 0 L${w} 0 L${w} ${h} L0 ${h} Z`,ox:x,oy:y}; x+=w+6; rowH=Math.max(rowH,h); });
+  for(const k in pieces) pieces[k].p2d=new Path2D(pieces[k].path);
+  const world={w:Math.max(WW,...Object.values(pieces).map(p=>p.ox+p.w+2)),h:Math.max(40,y+rowH+20)};
+  return {pieces,world,cam:{dist:300,cy:40,rot:-0.35},presets:Object.entries(pieces).map(([k,p])=>({l:p.name,p:k,x:p.w/2,y:p.h*.4,w:p.w*.5})),sample:[]}; }
+function buildProducts(){ const list=catalog||defaultCatalog(), out={};
+  list.forEach(c=>{ const isG=c.base==="glb", bk=isG?"glb":(BASES[c.base]?c.base:"tshirt"), B=isG?glbProduct(c):BASES[bk];
+    out[c.id]={...B,...c,base:bk,sizes:(c.sizes&&c.sizes.length)?c.sizes:(B.sizes||["Нэг хэмжээ"]),colors:(c.colors&&c.colors.length)?c.colors:COLORS.map(x=>x.h),price:+c.price||0}; });
+  PRODUCTS=out; try{ if(PRODUCTS[product]) PIECES=PRODUCTS[product].pieces; }catch(e){} }
+function ensureProduct(id,base){ if(!PRODUCTS[id]){ const b=BASES[base]?base:(BASES[id]?id:"tshirt"); PRODUCTS[id]={...BASES[b],id,base:b,name:BASE_NAMES[b],price:0,colors:COLORS.map(c=>c.h),active:false}; } return id; }
+buildProducts();
+const FONTS=[{f:"Oswald",w:700},{f:"Russo One",w:400},{f:"Rubik Mono One",w:400},{f:"Caveat",w:700},{f:"Manrope",w:800}];
+
+let product="tshirt";
+const PR=()=>PRODUCTS[product], PIECES_OF=pk=>PRODUCTS[pk||product].pieces;
+let PIECES=PIECES_OF();
+let designs={}, design=null, selId=null, sizes={}, viewing=null, stash=null;
+function sampleDesign(pk){ const P=PRODUCTS[pk], pref=P.base==="cap"?"#1f2b45":"#8f1d22"; return {product:pk,color:P.colors.includes(pref)?pref:P.colors[0],layers:(P.sample||[]).filter(s=>P.pieces[s.piece]).map(s=>({id:rid(),type:"text",rot:0,flip:false,color:"#ffffff",...s}))}; }
+try{ const d=JSON.parse(localStorage.getItem("designs2")||"null"); if(d&&typeof d==="object") designs=d; }catch(e){}
+try{ const old=JSON.parse(localStorage.getItem("design")||"null"); if(old&&old.layers&&!designs.tshirt){ designs.tshirt={product:"tshirt",color:old.color,layers:old.layers.filter(l=>PRODUCTS.tshirt.pieces[l.piece])}; } }catch(e){}
+try{ const p=localStorage.getItem("product"); if(PRODUCTS[p]) product=p; }catch(e){}
+if(!PRODUCTS[product]) product=Object.keys(PRODUCTS)[0];
+function resetSizes(){ sizes={}; PR().sizes.forEach((s,i)=>sizes[s]=(PR().sizes.length===1||s==="M")?1:0); }
+function useProduct(pk){ product=pk; PIECES=PIECES_OF(); if(!designs[pk]) designs[pk]=sampleDesign(pk); design=designs[pk]; design.product=pk; design.layers=design.layers.filter(l=>PIECES[l.piece]); if(!PR().colors.includes(design.color)) design.color=PR().colors[0]; selId=null; resetSizes(); }
+useProduct(product);
+let saveT;
+function saveDraft(){ if(viewing) return; clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.setItem("product",product); localStorage.setItem("designs2",JSON.stringify(designs)); }catch(e){
+  try{ const lite={}; for(const k in designs) lite[k]={...designs[k],layers:designs[k].layers.filter(l=>l.type==="text")}; localStorage.setItem("designs2",JSON.stringify(lite)); }catch(_){} } },400); }
+
+const imgCache={};
+function imgFor(l){ if(!l.src) return null; let im=imgCache[l.id]; if(!im||im._src!==l.src){ im=new Image(); im._src=l.src; im.onload=()=>{ l.ar=l.ar||im.naturalHeight/im.naturalWidth; invalidate(); }; im.src=l.src; imgCache[l.id]=im; } return im.complete&&im.naturalWidth?im:null; }
+const mctx=document.createElement("canvas").getContext("2d");
+function textBox(l){ const fo=FONTS.find(f=>f.f===l.font)||FONTS[0]; mctx.font=`${fo.w} 100px "${fo.f}"`; const lines=String(l.text||" ").split("\n");
+  const W=Math.max(1,...lines.map(s=>mctx.measureText(s||" ").width)); return {lines,W,H:lines.length*108,font:mctx.font}; }
+function layerAR(l){ if(l.type==="text"){ const b=textBox(l); return b.H/b.W; } return l.ar||1; }
+function drawLayer(ctx,l){
+  const w=l.w,h=w*layerAR(l); ctx.save(); ctx.translate(l.x,l.y); ctx.rotate(l.rot*D2R); if(l.flip) ctx.scale(-1,1);
+  if(l.type==="img"){ const im=imgFor(l); if(im) ctx.drawImage(im,-w/2,-h/2,w,h); }
+  else { const b=textBox(l),s=w/b.W; ctx.scale(s,s); ctx.font=b.font; ctx.fillStyle=l.color||"#fff"; ctx.textAlign="center"; ctx.textBaseline="middle"; b.lines.forEach((t,i)=>ctx.fillText(t,0,(i-(b.lines.length-1)/2)*108)); }
+  ctx.restore(); }
+let noisePat=null;
+function noise(ctx){ if(!noisePat){ const c=document.createElement("canvas"); c.width=c.height=96; const x=c.getContext("2d"),d=x.createImageData(96,96);
+  for(let i=0;i<d.data.length;i+=4){ const v=Math.random()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; } x.putImageData(d,0,0); noisePat=c; } return ctx.createPattern(noisePat,"repeat"); }
+function renderPiece(key,s,opt,canvas,d){
+  d=d||design; const P=PIECES_OF(d.product)[key]; const c=canvas||document.createElement("canvas");
+  const W=Math.max(2,Math.round(P.w*s)),H=Math.max(2,Math.round(P.h*s)); if(c.width!==W) c.width=W; if(c.height!==H) c.height=H;
+  const ctx=c.getContext("2d"); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); ctx.scale(s,s);
+  if(opt.bg){ ctx.save(); if(opt.clipBg) ctx.clip(P.p2d); ctx.fillStyle=d.color; ctx.fillRect(0,0,P.w,P.h);
+    ctx.globalAlpha=.07; ctx.globalCompositeOperation="overlay"; ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle=noise(ctx); ctx.fillRect(0,0,W,H); ctx.restore(); }
+  ctx.save(); ctx.clip(P.p2d); d.layers.filter(l=>l.piece===key).forEach(l=>drawLayer(ctx,l)); ctx.restore(); return c; }
+function printedPieces(d){ d=d||design; return [...new Set(d.layers.map(l=>l.piece))]; }
+
+/* ================= real hoodie model ================= */
+function shade(h,f){ const n=parseInt(h.slice(1),16), c=x=>Math.max(0,Math.min(255,Math.round(x*f))); return `rgb(${c(n>>16)},${c((n>>8)&255)},${c(n&255)})`; }
+const b64=(str,T)=>{ const bin=atob(str), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new T(u.buffer); };
+function loadModel(mid){ const MD=MODELS[mid]; MD.promise=fetch(MD.url).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(M=>{
+  const P=b64(M.p,Int16Array), U=b64(M.t,Uint16Array), NI=b64(M.n,Uint16Array), I=b64(M.i,Uint16Array), mn=M.b.slice(0,3), mx=M.b.slice(3), nv=NI.length;
+  const pos=new Float32Array(nv*3), uv=new Float32Array(nv*2), img=new Float32Array(nv*2);
+  for(let i=0;i<nv;i++){ for(let a=0;a<3;a++) pos[i*3+a]=mn[a]+(P[i*3+a]+32768)/65535*(mx[a]-mn[a]); const x=U[i*2]/65535, y=U[i*2+1]/65535; img[i*2]=x; img[i*2+1]=y; uv[i*2]=x; uv[i*2+1]=1-y; }
+  MD.data={pos,uv,I,NI,nv,mn,mx};
+  // island outlines: assign triangles to pieces, keep boundary edges, chain into loops
+  const keys=Object.keys(MD.rects), tri={}; keys.forEach(k=>tri[k]=[]);
+  const inR=(r,x,y)=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
+  for(let t=0;t<I.length;t+=3){ const a=I[t],b=I[t+1],c=I[t+2], cx=(img[a*2]+img[b*2]+img[c*2])/3, cy=(img[a*2+1]+img[b*2+1]+img[c*2+1])/3;
+    for(const k of keys) if(inR(MD.rects[k],cx,cy)){ tri[k].push(a,b,c); break; } }
+  const loops={};
+  for(const k of keys){ const T=tri[k], cnt=new Map(), next=new Map();
+    for(let t=0;t<T.length;t+=3) for(const [p,q] of [[T[t],T[t+1]],[T[t+1],T[t+2]],[T[t+2],T[t]]]){ const key=p<q?p*65536+q:q*65536+p; cnt.set(key,(cnt.get(key)||0)+1); }
+    for(let t=0;t<T.length;t+=3) for(const [p,q] of [[T[t],T[t+1]],[T[t+1],T[t+2]],[T[t+2],T[t]]]){ const key=p<q?p*65536+q:q*65536+p; if(cnt.get(key)===1) next.set(p,q); }
+    const seen=new Set(), L=[]; for(const st of next.keys()){ if(seen.has(st)) continue; const loop=[]; let v=st, g=0; while(v!=null&&!seen.has(v)&&g++<200000){ seen.add(v); loop.push(v); v=next.get(v); } if(loop.length>2) L.push(loop); }
+    loops[k]=L; }
+  for(const set of OBJ_PIECE_SETS) for(const k in set){ const Pc=set[k]; if(Pc.model!==mid) continue; const r=Pc.uv, sx=Pc.w/(r[2]-r[0]), sy=Pc.h/(r[3]-r[1]), p2=new Path2D();
+    for(const loop of loops[Pc.key]||[]){ loop.forEach((v,i)=>{ const x=(img[v*2]-r[0])*sx, y=(img[v*2+1]-r[1])*sy; i?p2.lineTo(x,y):p2.moveTo(x,y); }); p2.closePath(); }
+    Pc.p2d=p2; Pc.island=true; }
+  MD.ready=true; try{ drawFlat(); if(three) three.rebuild(); queueThumbs(); }catch(e){}
+}).catch(()=>{ MD.failed=true; }); }
+for(const mid in MODELS) loadModel(mid);
+const LOWMEM=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+const partColor=(d,k)=>(d.parts&&d.parts[k])||null;
+function renderAtlas(c,d,mid){ d=d||design; const M=MODELS[mid], S=LOWMEM?1024:1536; if(c.width!==S){ c.width=c.height=S; } const x=c.getContext("2d"), pieces=PIECES_OF(d.product);
+  const fr=r=>x.fillRect(r[0]*S,r[1]*S,(r[2]-r[0])*S,(r[3]-r[1])*S);
+  x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.globalCompositeOperation="source-over"; x.fillStyle=d.color; x.fillRect(0,0,S,S);
+  for(const k in M.parts){ if(k==="cords"||k==="zip") continue; const col=partColor(d,k)||(PART_DEFAULT[k]&&PART_DEFAULT[k](d.color,d)); if(col){ x.fillStyle=col; M.parts[k].forEach(fr); } }
+  for(const k in pieces){ const P=pieces[k]; if(!P.uv||P.model!==mid) continue; const col=partColor(d,k); if(!col) continue; const r=P.uv;
+    x.save(); x.setTransform((r[2]-r[0])*S/P.w,0,0,(r[3]-r[1])*S/P.h,r[0]*S,r[1]*S); x.fillStyle=col;
+    if(P.island&&M.island[k]){ x.fill(P.p2d); x.strokeStyle=col; x.lineWidth=.6; x.stroke(P.p2d); } else x.fillRect(-.6,-.6,P.w+1.2,P.h+1.2); x.restore(); }
+  x.save(); x.globalAlpha=.07; x.globalCompositeOperation="overlay"; x.fillStyle=noise(x); x.fillRect(0,0,S,S); x.restore();
+  for(const k of ["cords","zip"]) if(M.parts[k]){ x.fillStyle=partColor(d,k)||PART_DEFAULT[k](d.color); M.parts[k].forEach(fr); }
+  for(const k in pieces){ const P=pieces[k]; if(!P.uv||P.model!==mid) continue; const r=P.uv, ls=d.layers.filter(l=>l.piece===k); if(!ls.length) continue;
+    x.save(); x.setTransform((r[2]-r[0])*S/P.w,0,0,(r[3]-r[1])*S/P.h,r[0]*S,r[1]*S);
+    if(P.island&&M.island[k]) x.clip(P.p2d); else { x.beginPath(); x.rect(0,0,P.w,P.h); x.clip(); }
+    ls.forEach(l=>drawLayer(x,l)); x.restore(); } }
+
+/* ================= flat editor ================= */
+const flat=$("#flat"),fctx=flat.getContext("2d"); let K=1,DPR=1;
+function sizeFlat(){ const st=$("#stage"); const w=st.clientWidth; if(!w) return; const Wd=PR().world;
+  K=Math.min(w/Wd.w, Math.max(320,window.innerHeight*0.82)/Wd.h); DPR=window.devicePixelRatio||1;
+  flat.style.width=(Wd.w*K)+"px"; flat.style.height=(Wd.h*K)+"px"; flat.width=Math.round(Wd.w*K*DPR); flat.height=Math.round(Wd.h*K*DPR); drawFlat(); }
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const selLayer=()=>design.layers.find(l=>l.id===selId)||null;
+function lworld(l){ const P=PIECES[l.piece]; return [P.ox+l.x,P.oy+l.y]; }
+function toLocal(l,wx,wy){ const [cx,cy]=lworld(l),a=-l.rot*D2R,dx=wx-cx,dy=wy-cy; return [dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)]; }
+function fromLocal(l,lx,ly){ const [cx,cy]=lworld(l),a=l.rot*D2R; return [cx+lx*Math.cos(a)-ly*Math.sin(a),cy+lx*Math.sin(a)+ly*Math.cos(a)]; }
+function handles(l){ const h=l.w*layerAR(l); return {rs:fromLocal(l,l.w/2,h/2),rot:fromLocal(l,0,-h/2-22/K)}; }
+function drawFlat(){
+  const ctx=fctx; ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,flat.width,flat.height); ctx.setTransform(DPR*K,0,0,DPR*K,0,0);
+  const fg=css("--stage-fg"),line=css("--stage-line"),Wd=PR().world,step=K>4?2:5;
+  ctx.fillStyle=line; for(let x=step/2;x<Wd.w;x+=step) for(let y=step/2;y<Wd.h;y+=step) ctx.fillRect(x,y,1.2/K,1.2/K);
+  for(const k in PIECES){ const P=PIECES[k]; ctx.save(); ctx.translate(P.ox,P.oy);
+    ctx.save(); ctx.shadowColor="rgba(15,23,42,.12)"; ctx.shadowBlur=10*DPR; ctx.shadowOffsetY=2*DPR; ctx.fillStyle=partColor(design,k)||design.color; ctx.fill(P.p2d,"evenodd"); ctx.restore(); ctx.lineWidth=1.2/K; ctx.strokeStyle="rgba(15,23,42,.28)"; ctx.stroke(P.p2d);
+    ctx.save(); ctx.clip(P.p2d); design.layers.filter(l=>l.piece===k).forEach(l=>drawLayer(ctx,l)); ctx.restore();
+    ctx.fillStyle=fg; ctx.textAlign="center"; ctx.font=`600 ${12/K}px Manrope, sans-serif`; ctx.fillText(P.name,P.w/2,P.h+15/K);
+    ctx.font=`400 ${10.5/K}px Manrope, sans-serif`; ctx.globalAlpha=.7; ctx.fillText(`${P.w} × ${P.h} см`,P.w/2,P.h+29/K); ctx.globalAlpha=1; ctx.restore(); }
+  const l=selLayer();
+  if(l&&!viewing){ const h=l.w*layerAR(l),[cx,cy]=lworld(l);
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(l.rot*D2R); ctx.strokeStyle="#2453d6"; ctx.lineWidth=1.5/K; ctx.strokeRect(-l.w/2,-h/2,l.w,h);
+    ctx.beginPath(); ctx.moveTo(0,-h/2); ctx.lineTo(0,-h/2-16/K); ctx.stroke(); ctx.restore();
+    const H=handles(l); ctx.fillStyle="#fff"; ctx.strokeStyle="#2453d6"; ctx.lineWidth=1.5/K;
+    ctx.fillRect(H.rs[0]-5/K,H.rs[1]-5/K,10/K,10/K); ctx.strokeRect(H.rs[0]-5/K,H.rs[1]-5/K,10/K,10/K);
+    ctx.beginPath(); ctx.arc(H.rot[0],H.rot[1],6/K,0,Math.PI*2); ctx.fill(); ctx.stroke(); } }
+function pieceAt(wx,wy){ for(const k in PIECES){ const P=PIECES[k]; if(wx>=P.ox&&wx<=P.ox+P.w&&wy>=P.oy&&wy<=P.oy+P.h) return k; } return null; }
+function hitLayer(wx,wy){ for(let i=design.layers.length-1;i>=0;i--){ const l=design.layers[i],[lx,ly]=toLocal(l,wx,wy),h=l.w*layerAR(l); if(Math.abs(lx)<=l.w/2&&Math.abs(ly)<=h/2) return l; } return null; }
+let drag=null;
+function ptr(e){ const r=flat.getBoundingClientRect(); return [(e.clientX-r.left)/K,(e.clientY-r.top)/K]; }
+flat.addEventListener("pointerdown",e=>{ if(viewing) return; const [wx,wy]=ptr(e),l=selLayer(),tol=10/K;
+  if(l){ const H=handles(l); if(Math.hypot(wx-H.rs[0],wy-H.rs[1])<tol){ const [cx,cy]=lworld(l); drag={m:"size",l,d0:Math.hypot(wx-cx,wy-cy),w0:l.w}; }
+    else if(Math.hypot(wx-H.rot[0],wy-H.rot[1])<tol) drag={m:"rot",l}; }
+  if(!drag){ const h=hitLayer(wx,wy); if(h){ selId=h.id; const [cx,cy]=lworld(h); drag={m:"move",l:h,dx:wx-cx,dy:wy-cy}; } else selId=null; }
+  if(drag) flat.setPointerCapture(e.pointerId); syncPanel(); renderLayerList(); drawFlat(); });
+flat.addEventListener("pointermove",e=>{ const [wx,wy]=ptr(e);
+  if(!drag){ const l=selLayer(); let cur="default"; if(l&&!viewing){ const H=handles(l); if(Math.hypot(wx-H.rs[0],wy-H.rs[1])<10/K) cur="nwse-resize"; else if(Math.hypot(wx-H.rot[0],wy-H.rot[1])<10/K) cur="grab"; }
+    if(cur==="default"&&!viewing&&hitLayer(wx,wy)) cur="move"; flat.style.cursor=cur; return; }
+  const l=drag.l;
+  if(drag.m==="move"){ const nx=wx-drag.dx,ny=wy-drag.dy,k=pieceAt(nx,ny)||l.piece,P=PIECES[k]; l.piece=k; l.x=clamp(nx-P.ox,0,P.w); l.y=clamp(ny-P.oy,0,P.h); }
+  else if(drag.m==="size"){ const [cx,cy]=lworld(l); l.w=clamp(drag.w0*Math.hypot(wx-cx,wy-cy)/drag.d0,1,90); }
+  else { const [cx,cy]=lworld(l); let a=Math.atan2(wy-cy,wx-cx)/D2R+90; if(a>180)a-=360; for(const s of [-180,-90,0,90,180]) if(Math.abs(a-s)<4) a=s; l.rot=Math.round(a); }
+  invalidate(); syncPanel(true); });
+flat.addEventListener("pointerup",()=>{ if(drag){ drag=null; saveDraft(); renderLayerList(); } });
+new ResizeObserver(sizeFlat).observe($("#stage"));
+
+/* ================= tools ================= */
+function renderProducts(){
+  $("#prodDesc").textContent=PR().desc||""; $("#prodDesc").hidden=!PR().desc;
+  $("#products").innerHTML=Object.entries(PRODUCTS).filter(([k,p])=>p.active!==false||k===product).map(([k,p])=>`<button class="prod" data-p="${k}" aria-pressed="${k===product}"><span class="pi">${icon(p.base)}</span><span class="pt"><b>${esc(p.name)}</b><span class="pr">${fmt(priceOf(k))}</span></span></button>`).join("");
+  $("#products").querySelectorAll(".prod").forEach(b=>b.onclick=()=>{ if(viewing||b.dataset.p===product) return; useProduct(b.dataset.p); saveDraft(); renderAll(); if(three) three.rebuild(); }); }
+function renderAll(){ renderProducts(); renderSizes(); syncSwatches(); renderLayerList(); renderPresets(); syncPanel(); sizeFlat(); invalidate(); design.layers.filter(l=>l.type==="text").forEach(ensureFont); }
+let selPart="all";
+function renderPartBar(){ const mid=PR().model, bar=$("#partBar"); if(!mid||viewing){ bar.hidden=true; selPart="all"; return; } bar.hidden=false;
+  const keys=["front","back","rs","ls",...Object.keys(MODELS[mid].parts)]; if(selPart!=="all"&&!keys.includes(selPart)) selPart="all";
+  const cur=k=>partColor(design,k)||(PART_DEFAULT[k]?PART_DEFAULT[k](design.color,design):design.color);
+  bar.innerHTML=`<button class="pchip" data-part="all" aria-pressed="${selPart==="all"}"><i style="background:${esc(design.color)}"></i>Бүгд</button>`+keys.map(k=>`<button class="pchip" data-part="${k}" aria-pressed="${selPart===k}"><i style="background:${esc(cur(k))}"></i>${PART_LABELS[k]}</button>`).join("")
+    +(design.parts&&Object.keys(design.parts).length?`<button class="pchip reset" data-part="reset">Нэг өнгө болгох</button>`:"");
+  bar.querySelectorAll(".pchip").forEach(b=>b.onclick=()=>{ if(b.dataset.part==="reset"){ design.parts={}; selPart="all"; invalidate(); saveDraft(); } else selPart=b.dataset.part; syncSwatches(); }); }
+function setColor(h){ if(viewing) return; if(selPart==="all"||!PR().model){ design.color=h; } else { design.parts=design.parts||{}; design.parts[selPart]=h; } syncSwatches(); invalidate(); saveDraft(); }
+function syncSwatches(){ renderPartBar(); const partMode=selPart!=="all"&&PR().model; const curC=partMode?(partColor(design,selPart)||""):design.color;
+  const list=partMode?[...new Set([...COLORS.map(c=>c.h),...(PR().colors||[]),"#2b2e33","#eeeeec"])]:[...new Set([...(PR().colors||[]),design.color])];
+  $("#swatches").innerHTML=list.map(h=>`<button class="sw" style="background:${esc(h)}" data-c="${esc(h)}" title="${esc(colorName(h))}" aria-label="${esc(colorName(h))}" aria-pressed="${h===curC}"></button>`).join("")
+    +(partMode?`<input type="color" id="partCustom" value="${esc(/^#[0-9a-f]{6}$/i.test(curC)?curC:"#888888")}" title="Өөр өнгө" aria-label="Өөр өнгө" style="width:44px;height:30px">`:"");
+  $("#swatches").querySelectorAll(".sw").forEach(b=>b.onclick=()=>setColor(b.dataset.c));
+  const pc=$("#partCustom"); if(pc) pc.onchange=e=>setColor(e.target.value);
+  return; }
+function _oldSyncSwatches(){ const list=[...new Set([...(PR().colors||[]),design.color])];
+  $("#swatches").innerHTML=list.map(h=>`<button class="sw" style="background:${esc(h)}" data-c="${esc(h)}" title="${esc(colorName(h))}" aria-label="${esc(colorName(h))}" aria-pressed="${h===design.color}"></button>`).join("");
+  $("#swatches").querySelectorAll(".sw").forEach(b=>b.onclick=()=>{ if(viewing) return; design.color=b.dataset.c; syncSwatches(); invalidate(); saveDraft(); }); }
+$("#fontSel").innerHTML=FONTS.map(f=>`<option value="${f.f}">${f.f}</option>`).join("");
+function renderPresets(){ $("#presets").innerHTML=PR().presets.map((p,i)=>`<button class="btn ghost small" data-i="${i}">${p.l}</button>`).join("");
+  $("#presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{ const l=selLayer(); if(!l) return; const p=PR().presets[+b.dataset.i]; Object.assign(l,{piece:p.p,x:p.x,y:p.y,w:p.w,rot:0}); changed(); }); }
+function changed(){ invalidate(); syncPanel(); renderLayerList(); saveDraft(); }
+function renderLayerList(){ const L=[...design.layers].reverse();
+  $("#layerList").innerHTML=L.length?L.map(l=>`<button class="layer" data-id="${l.id}" aria-pressed="${l.id===selId}">
+    ${l.type==="img"&&l.src?`<img src="${l.src}" alt="">`:`<b>T</b>`}
+    <span class="lt">${esc(l.type==="img"?(l.name||"Зураг"):String(l.text).replace(/\n/g," "))}<br><small>${PIECES[l.piece]?.name||""}</small></span></button>`).join("")
+    :`<div class="empty">Одоогоор хоосон. Зураг эсвэл текст нэмнэ үү.</div>`;
+  $("#layerList").querySelectorAll(".layer").forEach(b=>b.onclick=()=>{ selId=b.dataset.id; syncPanel(); renderLayerList(); drawFlat(); }); }
+function syncPanel(light){ const l=selLayer(); $("#selPanel").hidden=!l||!!viewing; if(!l) return;
+  $("#wRange").max=Math.max(...Object.values(PIECES).map(p=>p.w)); $("#wRange").min=1;
+  $("#wRange").value=l.w; $("#wOut").textContent=l.w.toFixed(1)+" см"; $("#rRange").value=l.rot; $("#rOut").textContent=l.rot+"°"; if(light) return;
+  const isT=l.type==="text"; $("#textRow").hidden=!isT; $("#fontRow").hidden=!isT; if(isT){ $("#txtInput").value=l.text; $("#fontSel").value=l.font; $("#txtColor").value=l.color; } }
+$("#wRange").oninput=e=>{ const l=selLayer(); if(!l) return; l.w=+e.target.value; invalidate(); syncPanel(true); saveDraft(); };
+$("#rRange").oninput=e=>{ const l=selLayer(); if(!l) return; l.rot=+e.target.value; invalidate(); syncPanel(true); saveDraft(); };
+$("#txtInput").oninput=e=>{ const l=selLayer(); if(!l) return; l.text=e.target.value||" "; ensureFont(l); invalidate(); renderLayerList(); saveDraft(); };
+$("#fontSel").onchange=e=>{ const l=selLayer(); if(!l) return; l.font=e.target.value; ensureFont(l); changed(); };
+$("#txtColor").oninput=e=>{ const l=selLayer(); if(!l) return; l.color=e.target.value; invalidate(); saveDraft(); };
+$("#bMirror").onclick=()=>{ const l=selLayer(); if(l){ l.flip=!l.flip; changed(); } };
+$("#bCenter").onclick=()=>{ const l=selLayer(); if(l){ l.x=PIECES[l.piece].w/2; changed(); } };
+$("#bCopy").onclick=()=>{ const l=selLayer(); if(!l) return; const P=PIECES[l.piece],c={...l,id:rid(),x:Math.min(P.w,l.x+2),y:Math.min(P.h,l.y+2)}; delete c.artId; design.layers.push(c); selId=c.id; changed(); };
+$("#bFront").onclick=()=>{ const i=design.layers.findIndex(l=>l.id===selId); if(i<0) return; design.layers.push(design.layers.splice(i,1)[0]); changed(); };
+$("#bDelete").onclick=()=>{ design.layers=design.layers.filter(l=>l.id!==selId); selId=null; changed(); };
+const isLight=h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)>160; };
+function firstSpot(){ const p=PR().presets[0]; return {piece:p.p,x:p.x,y:p.y,w:p.w}; }
+$("#addText").onclick=()=>{ if(viewing) return; if(!PR().presets.length) return toast("Энэ бүтээгдэхүүнд хэвлэх хэсэг тохируулаагүй байна."); const l={id:rid(),type:"text",...firstSpot(),rot:0,flip:false,text:"ТЕКСТ",font:"Oswald",color:isLight(design.color)?"#15202a":"#ffffff"}; l.w*=0.9; design.layers.push(l); selId=l.id; changed(); setTimeout(()=>$("#txtInput").select(),0); };
+function ensureFont(l){ const fo=FONTS.find(f=>f.f===l.font)||FONTS[0]; if(document.fonts&&document.fonts.load) document.fonts.load(`${fo.w} 100px "${fo.f}"`,l.text).then(()=>invalidate()).catch(()=>{}); }
+$("#fileInput").onchange=async e=>{ const file=e.target.files[0]; e.target.value=""; if(!file||viewing) return; if(!PR().presets.length) return toast("Энэ бүтээгдэхүүнд хэвлэх хэсэг тохируулаагүй байна.");
+  try{ const src=await fileToSrc(file),im=new Image(); im.src=src; await im.decode(); const ar=im.naturalHeight/im.naturalWidth, s=firstSpot();
+    const l={id:rid(),type:"img",...s,w:ar>1.3?s.w*0.7:s.w,rot:0,flip:false,src,ar,name:file.name.slice(0,40)}; design.layers.push(l); selId=l.id; changed(); toast("Зураг нэмэгдлээ"); }
+  catch(err){ toast("Зургийг уншиж чадсангүй. PNG эсвэл JPG файл сонгоно уу."); } };
+async function fileToSrc(file){ const url=URL.createObjectURL(file),im=new Image(); im.src=url; await im.decode(); let max=1400,out="";
+  for(let t=0;t<6;t++){ const nw=im.naturalWidth||max,nh=im.naturalHeight||max,s=Math.min(1,max/Math.max(nw,nh)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(nw*s)); c.height=Math.max(1,Math.round(nh*s)); c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    out=c.toDataURL("image/png"); if(out.length<330000) break;
+    for(const q of [.92,.85,.75]){ const w=c.toDataURL("image/webp",q); if(w.startsWith("data:image/webp")&&w.length<330000){ out=w; break; } }
+    if(out.length<330000) break; max=Math.round(max*.75); }
+  URL.revokeObjectURL(url); return out; }
+
+/* ================= 3D ================= */
+let three=null,dirty=true;
+function invalidate(){ dirty=true; drawFlat(); updateSum(); }
+function init3D(){
+  const host=$("#view3d"),msg=t=>{ $("#msg3d").hidden=false; $("#msg3d").textContent=t; };
+  if(!window.THREE) return msg("3D харагдацыг ачаалж чадсангүй. Хэв дээрээ үргэлжлүүлэн ажиллаж болно.");
+  let renderer; try{ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); }catch(e){ return msg("Таны төхөөрөмж 3D харагдацыг дэмжихгүй байна."); }
+  renderer.outputEncoding=THREE.sRGBEncoding; renderer.setPixelRatio(Math.min(LOWMEM?1.5:2,window.devicePixelRatio||1)); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  host.insertBefore(renderer.domElement,host.firstChild);
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(28,.8,1,3000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f99,0.9));
+  const key=new THREE.DirectionalLight(0xfff6ea,0.95); key.position.set(80,110,140); scene.add(key);
+  const rim=new THREE.DirectionalLight(0xdfe9ff,0.45); rim.position.set(-120,60,-90); scene.add(rim);
+  const fill=new THREE.DirectionalLight(0xffffff,0.25); fill.position.set(-90,-20,120); scene.add(fill);
+  let root=null, tex={}, cvs={}, scl={}, colorMats=[];
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  function linColor(h,f){ const c=new THREE.Color(h); c.convertSRGBToLinear(); if(f) c.multiplyScalar(f); return c; }
+  function cMat(f,rough){ const m=new THREE.MeshStandardMaterial({roughness:rough??.93,side:THREE.DoubleSide}); m.userData.f=f||1; colorMats.push(m); return m; }
+  function grid(nu,nv,fn){ const pos=[],uv=[],idx=[];
+    for(let j=0;j<=nv;j++) for(let i=0;i<=nu;i++){ const u=i/nu,v=j/nv,r=fn(u,v); pos.push(r[0],r[1],r[2]); uv.push(r[3]??u,1-(r[4]??v)); }
+    for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1; idx.push(a,c,b,b,c,d); }
+    const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3)); g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g; }
+  function pieceTex(k){ if(tex[k]) return tex[k]; cvs[k]=document.createElement("canvas"); const P=PIECES[k]; scl[k]=Math.min(30,640/Math.max(P.w,P.h));
+    const t=new THREE.CanvasTexture(cvs[k]); t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); tex[k]=t; return t; }
+  function printMat(k,alpha){ return new THREE.MeshStandardMaterial({map:pieceTex(k),roughness:.92,side:THREE.DoubleSide,alphaTest:alpha?.5:0}); }
+  function add(parent,geo,mat){ const m=new THREE.Mesh(geo,mat); parent.add(m); return m; }
+  function tube(pts,r,mat,parent){ add(parent,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,r,8,false),mat); }
+
+  // ---- garment top (t-shirt / hoodie) ----
+  function bodyPoint(cfg,u,v,isBack){
+    let x=(u-.5)*cfg.W; const y=cfg.H*(1-v), t=clamp(x/(cfg.W/2),-1,1), sh=cfg.H*.64;
+    const k=y>sh?Math.pow((y-sh)/(cfg.H-sh),1.25):0, b=cfg.depth*(1-.93*k);
+    const hem=Math.pow(Math.max(0,1-y/(cfg.H*.55)),2), edge=1-Math.abs(t);
+    x*=1+.04*hem;
+    let z=b*Math.pow(1-t*t,.5)+(.45*Math.sin(x*.42+y*.11)+.3*Math.sin(y*.85-x*.25)+.5*hem*Math.sin(x*.7))*edge*(.25+.75*hem)*(1-.8*k);
+    if(isBack){ x=-x; z=-z; } return [x,y,z]; }
+  function sleeveFn(sl,sign,key,rOver,l0,l1){ const a=sl.angle*D2R, d=V(sign*Math.cos(a),-Math.sin(a),0), n1=V(-sign*Math.sin(a)*-1*sign*sign,Math.cos(a),0);
+    n1.set(sign*Math.sin(a),Math.cos(a),0); const n2=V(0,0,1), top=V(sign*sl.top[0],sl.top[1],0), P=key?PIECES[key]:null;
+    return (u,v)=>{ const phi=sign<0?(u-.5)*2*Math.PI:-(u-.5)*2*Math.PI, L=lerp(l0??0,l1??sl.len,v);
+      const vv=L/sl.len, r=(rOver??lerp(sl.r0,sl.r1,vv))*(1+.04*Math.sin(vv*26+u*9)*(vv>.55?1:.3));
+      const off=-sl.slant*Math.cos(phi)*Math.max(0,1-vv*3);
+      const p=top.clone().addScaledVector(d,L+off).addScaledVector(n1,r*Math.cos(phi)).addScaledVector(n2,r*sl.f*Math.sin(phi));
+      return P?[p.x,p.y,p.z,.5+(u-.5)*P.taper(vv),vv]:[p.x,p.y,p.z]; }; }
+  function buildTop(g,cfg,opt){
+    add(g,grid(72,90,(u,v)=>{const p=bodyPoint(cfg,u,v,false);return [p[0],p[1],p[2],u,v];}),printMat("front",true));
+    add(g,grid(72,90,(u,v)=>{const p=bodyPoint(cfg,u,v,true);return [p[0],p[1],p[2],u,v];}),printMat("back",true));
+    if(cfg.sl){ add(g,grid(56,40,sleeveFn(cfg.sl,-1,"rs")),printMat("rs",false)); add(g,grid(56,40,sleeveFn(cfg.sl,1,"ls")),printMat("ls",false)); }
+    const rib=cMat(.86);
+    if(opt.crew){ const n=new THREE.Mesh(new THREE.TorusGeometry(7.6,.9,12,64),rib); n.rotation.x=Math.PI/2; n.scale.set(1,.62,1);
+      const ng=new THREE.Group(); ng.add(n); ng.rotation.x=.5; ng.position.set(0,cfg.H-4.4,1.4); g.add(ng);
+      const hem=cMat(.95); add(g,grid(64,1,(u,v)=>{ const p=bodyPoint(cfg,u<.5?u*2:2-u*2,1,u>=.5); return [p[0]*1.004,p[1]+v*1.8,p[2]*1.01]; }),hem); }
+    const seam=cMat(.8);
+    const onBody=(x,y,back,out)=>{ const p=bodyPoint(cfg,x/cfg.W,y/cfg.H,back); const zz=p[2]+(back?-1:1)*(out||.12); return V(p[0],p[1],zz); };
+    if(opt.cuffs) for(const s of [-1,1]) add(g,grid(48,3,(u,v)=>{ const p=sleeveFn(cfg.sl,s,null,cfg.sl.r1*.93*(1+.02*Math.sin(u*180)),cfg.sl.len-.3,cfg.sl.len+5.5)(u,v); return p; }),rib);
+    if(opt.rib) add(g,grid(140,3,(u,v)=>{ const ph=u*2*Math.PI, k=1+.012*Math.sin(u*420), ax=cfg.W/2*(1.02-.06*(1-v))*k, bz=cfg.depth*(.98-.08*(1-v))*k; return [ax*Math.sin(ph),-5+v*6,bz*Math.cos(ph)]; }),rib);
+    if(opt.raglan) for(const s of [-1,1]) for(const back of [false,true]){ const pts=[]; for(let i=0;i<=14;i++){ const t=i/14; let x=lerp(19,2,t), y=lerp(1.5,25,t)-3*Math.sin(t*Math.PI);
+        if((s>0)!==back) x=cfg.W-x; pts.push(onBody(x,y,back)); } tube(pts,.1,seam,g); }
+    if(opt.sleeveless) for(const s of [-1,1]){ const q=(t,P)=>[(1-t)*(1-t)*P[0][0]+2*(1-t)*t*P[1][0]+t*t*P[2][0],(1-t)*(1-t)*P[0][1]+2*(1-t)*t*P[1][1]+t*t*P[2][1]];
+      const pts=[]; for(let i=0;i<=16;i++){ const [x,y]=q(i/16,VARM); pts.push(onBody(s<0?x:cfg.W-x,y,false,.05)); }
+      for(let i=16;i>=0;i--){ const [x,y]=q(i/16,VARM); pts.push(onBody(s<0?cfg.W-x:x,y,true,.05)); } tube(pts,.55,rib,g); }
+    if(opt.pocket){ const pu=(t,s)=>lerp(lerp(.34,.25,t),lerp(.66,.75,t),s), pv=t=>lerp(.62,.9,t);
+      add(g,grid(30,14,(s,t)=>{ const u=pu(t,s),v=pv(t),p=bodyPoint(cfg,u,v,false),b=Math.min(s,1-s,t*3,1-t)*8; return [p[0],p[1],p[2]+.25+.55*Math.min(1,b),u,v]; }),printMat("front",true));
+      const edge=[]; const P=(s,t)=>{ const u=pu(t,s),v=pv(t),p=bodyPoint(cfg,u,v,false); return V(p[0],p[1],p[2]+.82); };
+      for(let i=0;i<=10;i++) edge.push(P(.03,1-i/10)); for(let i=0;i<=10;i++) edge.push(P(.03+i/10*.94,.02)); for(let i=0;i<=10;i++) edge.push(P(.97,i/10));
+      tube(edge,.09,seam,g); const bot=[]; for(let i=0;i<=12;i++) bot.push(P(i/12,.995)); tube(bot,.09,seam,g); }
+    if(opt.hood){ const a=.95, phS=Math.PI/2+a, phL=2*Math.PI-2*a, thL=Math.PI*.78;
+      const outer=cMat(.98); outer.side=THREE.FrontSide; const lining=cMat(.62); lining.side=THREE.BackSide;
+      const hg=new THREE.Group(); hg.position.set(0,cfg.H+5.5,-3.2); hg.rotation.x=-.14; g.add(hg);
+      const h=new THREE.Mesh(new THREE.SphereGeometry(1,64,32,phS,phL,0,thL),outer); h.scale.set(11.8,14.5,13); hg.add(h);
+      const h2=new THREE.Mesh(new THREE.SphereGeometry(1,64,32,phS,phL,0,thL),lining); h2.scale.set(11.2,13.9,12.4); hg.add(h2);
+      const sp=(ph,th,sx,sy,sz)=>V(-Math.cos(ph)*Math.sin(th)*sx,Math.cos(th)*sy,Math.sin(ph)*Math.sin(th)*sz);
+      const rimPts=[]; for(let i=0;i<=20;i++) rimPts.push(sp(phS,thL*(1-i/20),11.5,14.2,12.7)); for(let i=1;i<=20;i++) rimPts.push(sp(phS+phL,thL*i/20,11.5,14.2,12.7));
+      tube(rimPts,.55,cMat(.95),hg);
+      const back=[]; for(let i=0;i<=16;i++) back.push(sp(3*Math.PI/2,thL*i/16,11.86,14.56,13.06)); tube(back,.09,seam,hg);
+      const fz=bodyPoint(cfg,.5+3/cfg.W,4/cfg.H,false)[2]+.6, cord=new THREE.MeshStandardMaterial({color:0xeeeeee,roughness:.6});
+      for(const s of [-1,1]){ tube([V(s*3.4,cfg.H-2,fz-.4),V(s*3.6,cfg.H-9,fz+.3),V(s*3.3,cfg.H-19,fz+.6)],.3,cord,g);
+        const ag=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,1.8,10),new THREE.MeshStandardMaterial({color:0xbfc4c8,metalness:.6,roughness:.35})); ag.position.set(s*3.3,cfg.H-19.8,fz+.6); g.add(ag); } }
+    if(opt.hanger){ const hm=new THREE.MeshStandardMaterial({color:0xf2f2f0,roughness:.35});
+      tube([V(-20,cfg.H-10.5,0),V(-10,cfg.H-6,0),V(0,cfg.H-2.5,0),V(10,cfg.H-6,0),V(20,cfg.H-10.5,0)],.7,hm,g);
+      const metal=new THREE.MeshStandardMaterial({color:0xb8bcc0,metalness:.85,roughness:.3});
+      tube([V(0,cfg.H-2.5,0),V(0,cfg.H+6,0),V(0,cfg.H+9,0)],.28,metal,g);
+      const hook=new THREE.Mesh(new THREE.TorusGeometry(2.8,.28,8,32,Math.PI*1.3),metal); hook.position.set(-2.8,cfg.H+9,0); hook.rotation.z=-.15; g.add(hook); }
+  }
+  // ---- pants ----
+  function buildPants(g){
+    const legFn=(sign,key)=>{ const P=PIECES[key], c0=V(sign*9.6,100,0), c1=V(sign*12.5,4,0);
+      return (u,v)=>{ const phi=(u-.5)*2*Math.PI, c=c0.clone().lerp(c1,v), rb=lerp(LEG.r0,LEG.r1,v);
+        const fold=(v>.82?.6*Math.sin(v*70+phi*2):0)+.25*Math.sin(v*22+phi*3)*(v>.35&&v<.6?1:0), r=rb+fold;
+        return [c.x+r*Math.sin(phi), c.y, r*LEG.f*Math.cos(phi)+(v<.12?(.12-v)*8*Math.max(0,Math.cos(phi)):0), .5+(u-.5)*P.taper(v), v]; }; };
+    add(g,grid(64,70,legFn(-1,"pr")),printMat("pr",false)); add(g,grid(64,70,legFn(1,"pl")),printMat("pl",false));
+    const rib=cMat(.86);
+    add(g,grid(90,2,(u,v)=>{ const ph=u*2*Math.PI; return [20.9*Math.sin(ph),99.5+v*6,10.4*Math.cos(ph)]; }),rib);
+    for(const s of [-1,1]) add(g,grid(40,2,(u,v)=>{ const ph=(u-.5)*2*Math.PI, r=LEG.r1*.92; return [s*12.5+r*Math.sin(ph), 4-v*5, r*LEG.f*Math.cos(ph)]; }),rib);
+    const cord=new THREE.MeshStandardMaterial({color:0xeeeeee,roughness:.6});
+    for(const s of [-1,1]) tube([V(s*1.2,103,10.6),V(s*2.2,98,11.2),V(s*2.6,91,11.4)],.3,cord,g);
+  }
+  // ---- cap ----
+  function buildCap(g){
+    const crown=(a0,a1,key)=>(u,v)=>{ const th=(1-v)*CAP.tmax, ph=lerp(a0,a1,u)*D2R, ct=Math.cos(th);
+      const bulge=1+.03*Math.sin(u*Math.PI)*Math.sin(v*Math.PI);
+      return [CAP.R*Math.sin(ph)*ct*bulge, CAP.H*Math.sin(th), CAP.R*CAP.zs*Math.cos(ph)*ct*bulge, .5+(u-.5)*capTaper(v), v]; };
+    add(g,grid(40,30,crown(-60,60)),printMat("front",false)); add(g,grid(30,30,crown(60,140)),printMat("lside",false));
+    add(g,grid(30,30,crown(-140,-60)),printMat("rside",false)); add(g,grid(30,30,crown(140,220)),printMat("back",false));
+    const seam=cMat(.7);
+    for(const a of [-140,-60,0,60,140]){ const pts=[]; for(let i=0;i<=16;i++){ const th=i/16*CAP.tmax, ph=a*D2R, ct=Math.cos(th); pts.push(V(CAP.R*Math.sin(ph)*ct*1.01,CAP.H*Math.sin(th)*1.01,CAP.R*CAP.zs*Math.cos(ph)*ct*1.01)); } tube(pts,.09,seam,g); }
+    const btn=new THREE.Mesh(new THREE.SphereGeometry(.95,20,12),cMat(.9)); btn.scale.y=.55; btn.position.set(0,CAP.H+.1,0); g.add(btn);
+    const brimPt=(u,v,dy)=>{ const ph=lerp(-80,80,u)*D2R, ix=CAP.R*Math.sin(ph), iz=CAP.R*CAP.zs*Math.cos(ph);
+      const n=V(Math.sin(ph),0,Math.cos(ph)/CAP.zs).normalize(), L=7.5*brimDepth(u)*v;
+      return [ix+n.x*L, -.25-2.1*Math.pow(Math.sin(ph),2)*v-1.3*v+dy, iz+n.z*L]; };
+    add(g,grid(60,12,(u,v)=>{ const p=brimPt(u,v,0); return [p[0],p[1],p[2],u,v*brimDepth(u)]; }),printMat("brim",false));
+    add(g,grid(60,12,(u,v)=>brimPt(u,v,-.35)),cMat(.8));
+    add(g,grid(60,1,(u,v)=>{ const a=brimPt(u,1,0),b=brimPt(u,1,-.35); return v?a:b; }),cMat(.75));
+    const band=cMat(.9); add(g,grid(80,1,(u,v)=>{ const ph=u*2*Math.PI; return [CAP.R*Math.sin(ph)*.995,-.6+v*.6,CAP.R*CAP.zs*Math.cos(ph)*.995]; }),band);
+  }
+  let shadowTex=null;
+  function shadowMat(){ if(!shadowTex){ const c=document.createElement("canvas"); c.width=c.height=128; const x=c.getContext("2d"), gr=x.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,"rgba(20,20,40,.32)"); gr.addColorStop(1,"rgba(20,20,40,0)"); x.fillStyle=gr; x.fillRect(0,0,128,128); shadowTex=new THREE.CanvasTexture(c); }
+    return new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}); }
+  function rebuild(){
+    if(root){ scene.remove(root); root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material){ o.material.dispose(); } }); for(const k in tex) tex[k].dispose(); }
+    tex={}; cvs={}; scl={}; colorMats=[]; root=new THREE.Group(); const g=new THREE.Group(); root.add(g);
+    const pk=design.product, P=PRODUCTS[pk], b=P.base, token=++buildToken; $("#msg3d").hidden=true;
+    if(b==="tshirt") buildTop(g,TEE,{crew:true,hanger:true});
+    const hoodie=(parent,mid="male")=>{ if(MODELS[mid].ready) buildObjModel(parent,mid); else buildTop(parent,HOOD,{hood:true,cuffs:true,rib:true,pocket:true,raglan:true}); };
+    if(b==="hoodie") hoodie(g); if(b==="ziphoodie") hoodie(g,"zip");
+    if(b==="vest") buildTop(g,VEST,{hood:true,rib:true,pocket:true,sleeveless:true});
+    if(b==="pants") buildPants(g);
+    if(b==="set"){ const top=new THREE.Group(); top.position.y=94; g.add(top); hoodie(top); buildPants(g); }
+    if(b==="cap") buildCap(g);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),shadowMat()); sh.rotation.x=-Math.PI/2; const minY={tshirt:-6,hoodie:-12,ziphoodie:-12,vest:-12,pants:-6,set:-6,cap:-5,glb:-3}[b];
+    const sw={cap:34}[b]||70; sh.scale.set(sw,sw*.55,1); sh.position.y=minY-P.cam.cy; root.add(sh);
+    const place=C=>{ g.position.y=-C.cy; sh.position.y=minY-C.cy; cam.position.set(0,C.dist*.06,C.dist); cam.lookAt(0,0,0); };
+    if(b==="glb") buildGlb(g,P,token,(C,w)=>{ place(C); sh.scale.set(w*1.4,w*.8,1); });
+    const C=P.cam; place(C); scene.add(root); rotY=C.rot; rotX=C.tilt??.06; target=null; dirty=true; }
+  let buildToken=0, protos={};
+  function buildObjModel(parent,mid){ let objProto=protos[mid];
+    if(!objProto){ const D=MODELS[mid].data, g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(D.pos,3)); g.setAttribute("uv",new THREE.BufferAttribute(D.uv,2)); g.setIndex(new THREE.BufferAttribute(D.I,1));
+      // smooth normals across UV seams: accumulate per original position
+      let np=0; for(let i=0;i<D.NI.length;i++) if(D.NI[i]>=np) np=D.NI[i]+1; const acc=new Float32Array(np*3), P=D.pos, I=D.I, A=new THREE.Vector3(), B=new THREE.Vector3(), C=new THREE.Vector3();
+      for(let t=0;t<I.length;t+=3){ const a=I[t],b=I[t+1],c=I[t+2]; A.fromArray(P,a*3); B.fromArray(P,b*3); C.fromArray(P,c*3); C.sub(B); A.sub(B); C.cross(A);
+        for(const v of [a,b,c]){ const o=D.NI[v]*3; acc[o]+=C.x; acc[o+1]+=C.y; acc[o+2]+=C.z; } }
+      const nrm=new Float32Array(D.nv*3); for(let i=0;i<D.nv;i++){ const o=D.NI[i]*3, l=Math.hypot(acc[o],acc[o+1],acc[o+2])||1; nrm[i*3]=acc[o]/l; nrm[i*3+1]=acc[o+1]/l; nrm[i*3+2]=acc[o+2]/l; }
+      g.setAttribute("normal",new THREE.BufferAttribute(nrm,3)); g.computeBoundingBox(); const bb=g.boundingBox, c=bb.getCenter(new THREE.Vector3());
+      objProto=protos[mid]=new THREE.Mesh(g); objProto.position.set(-c.x,-bb.min.y-4.5,-c.z); }
+    const ak="_atlas_"+mid; if(!tex[ak]){ cvs[ak]=document.createElement("canvas"); const t=new THREE.CanvasTexture(cvs[ak]); t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); tex[ak]=t; }
+    const mat=new THREE.MeshStandardMaterial({map:tex[ak],roughness:.86,metalness:0,side:mid==="male"?THREE.FrontSide:THREE.DoubleSide});
+    const o=objProto.clone(); o.material=mat; parent.add(o); }
+  async function loadModelBuf(m){ if(MODEL_CACHE[m.id]) return MODEL_CACHE[m.id];
+    if(!db||!m.chunks) throw new Error("no model");
+    const parts=await Promise.all(Array.from({length:m.chunks},(_,i)=>db.doc(`shop/catalog/models/${m.id}_${i}`).get()));
+    const bin=atob(parts.map(x=>x.exists?x.data().d:"").join("")), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+    return MODEL_CACHE[m.id]=u.buffer; }
+  function buildGlb(g,P,token,done){
+    if(!THREE.GLTFLoader) return msg("3D файл уншигч ачаалагдсангүй.");
+    if(!P.model) return msg("Энэ бүтээгдэхүүнд 3D файл оруулаагүй байна. Удирдлага → Бүтээгдэхүүн хэсгээс .glb файл оруулна уу.");
+    msg("3D загвар ачаалж байна…");
+    loadModelBuf(P.model).then(buf=>new Promise((res,rej)=>new THREE.GLTFLoader().parse(buf.slice(0),"",res,rej))).then(gltf=>{
+      if(token!==buildToken) return; $("#msg3d").hidden=true;
+      const obj=gltf.scene, keys=Object.keys(PIECES);
+      obj.traverse(o=>{ if(!o.isMesh) return; const arr=Array.isArray(o.material)?o.material:[o.material];
+        const nm=arr.map(m=>{ const n=String(m.name||"").toLowerCase(), mn=String(o.name||"").toLowerCase();
+          const k=keys.find(k=>k.toLowerCase()===n)||(!n&&keys.find(k=>k.toLowerCase()===mn));
+          if(k){ const t=pieceTex(k), pc=(P.model.pieces||[]).find(x=>x.key===k)||{}; t.flipY=!!pc.fv; if(pc.fh){ t.wrapS=THREE.RepeatWrapping; t.repeat.x=-1; t.offset.x=1; } const pm=new THREE.MeshStandardMaterial({map:t,roughness:.9,side:THREE.DoubleSide});
+            ["normalMap","roughnessMap","aoMap"].forEach(x=>{ if(m[x]) pm[x]=m[x]; }); if(m.normalScale) pm.normalScale.copy(m.normalScale); return pm; }
+          if(n.startsWith("fixed")||n.startsWith("keep")) return m;
+          const cm=cMat(1); ["normalMap","roughnessMap","aoMap"].forEach(x=>{ if(m[x]) cm[x]=m[x]; }); return cm; });
+        o.material=Array.isArray(o.material)?nm:nm[0]; });
+      let box=new THREE.Box3().setFromObject(obj), sz=box.getSize(V(0,0,0)); const k=80/Math.max(sz.y,sz.x*.8,1e-6); obj.scale.multiplyScalar(k);
+      box=new THREE.Box3().setFromObject(obj); const c=box.getCenter(V(0,0,0)); obj.position.x-=c.x; obj.position.z-=c.z; obj.position.y-=box.min.y; g.add(obj);
+      sz=box.getSize(V(0,0,0)); P.cam={dist:Math.max(sz.y*2.7,sz.x*3.3,sz.z*2.2),cy:sz.y/2,rot:-0.35}; done(P.cam,Math.max(sz.x,sz.z)); dirty=true;
+    }).catch(e=>{ if(token===buildToken) msg("3D файлыг уншиж чадсангүй. Файл .glb, Draco шахалтгүй, 12 MB-аас бага байх ёстой."); }); }
+  let rotY=-.45,rotX=.06,target=null,spin=false,dragging=null;
+  const el=renderer.domElement;
+  el.addEventListener("pointerdown",e=>{ dragging={x:e.clientX,y:e.clientY,ry:rotY,rx:rotX}; target=null; el.setPointerCapture(e.pointerId); el.style.cursor="grabbing"; });
+  el.addEventListener("pointermove",e=>{ if(!dragging) return; rotY=dragging.ry+(e.clientX-dragging.x)*.01; rotX=clamp(dragging.rx+(e.clientY-dragging.y)*.005,-.4,.7); });
+  el.addEventListener("pointerup",()=>{ dragging=null; el.style.cursor="grab"; });
+  document.querySelectorAll(".vbar button").forEach(b=>b.onclick=()=>{ const v=b.dataset.v;
+    if(v==="spin"){ spin=!spin; b.setAttribute("aria-pressed",String(spin)); return; }
+    spin=false; $("#spinBtn").setAttribute("aria-pressed","false");
+    const tg={front:0,side:-Math.PI/2,back:Math.PI}[v],tp=Math.PI*2,d=((tg-rotY)%tp+tp*1.5)%tp-Math.PI; target=rotY+d; });
+  function resize(){ const r=host.getBoundingClientRect(); if(!r.width) return; renderer.setSize(r.width,r.height,false); cam.aspect=r.width/r.height; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(host); resize();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function refresh(){ for(const k in tex){ if(k.startsWith("_atlas_")){ renderAtlas(cvs[k],design,k.slice(7)); tex[k].needsUpdate=true; continue; } const P=PIECES[k]; renderPiece(k,scl[k],{bg:true,clipBg:!P.taper&&!P.depthFn},cvs[k]); tex[k].needsUpdate=true; }
+    colorMats.forEach(m=>m.color.copy(linColor(design.color,m.userData.f))); }
+  let lost=false, errShown=false;
+  el.addEventListener("webglcontextlost",e=>{ e.preventDefault(); lost=true; msg("3D дахин ачаалж байна…"); },false);
+  el.addEventListener("webglcontextrestored",()=>{ lost=false; $("#msg3d").hidden=true; try{ protos={}; rebuild(); }catch(err){} },false);
+  function loop(){ requestAnimationFrame(loop); if(lost||!host.clientWidth) return;
+    try{ if(dirty){ dirty=false; refresh(); }
+      if(target!=null){ rotY+=(target-rotY)*(reduce?1:.12); if(Math.abs(target-rotY)<.002){ rotY=target; target=null; } }
+      if(spin&&!dragging) rotY+=reduce?0:.008;
+      if(renderer.domElement.width<2||Math.abs(cam.aspect-host.clientWidth/host.clientHeight)>.01) resize();
+      root.rotation.set(rotX,rotY,0); renderer.render(scene,cam);
+      if(errShown){ errShown=false; $("#msg3d").hidden=true; }
+    }catch(err){ if(!errShown){ errShown=true; msg("3D харуулахад алдаа гарлаа: "+(err&&err.message||err)); } } }
+  try{ rebuild(); }catch(err){ msg("3D загвар үүсгэхэд алдаа гарлаа: "+(err&&err.message||err)); }
+  loop();
+  function thumbOf(pk){ const save={product,design,PIECES}; let url=null;
+    try{ product=pk; PIECES=PRODUCTS[pk].pieces; design=designs[pk]||sampleDesign(pk);
+      renderer.setSize(400,400,false); cam.aspect=1; cam.updateProjectionMatrix(); rebuild(); refresh(); dirty=false;
+      const C=PRODUCTS[pk].cam; root.rotation.set(C.tilt??.06,C.rot*.8,0); const d0=cam.position.clone(); cam.position.multiplyScalar(.92); cam.lookAt(0,0,0);
+      root.children.forEach(o=>{ if(o.isMesh&&o.material&&o.material.transparent) o.visible=false; });
+      renderer.render(scene,cam); const c=document.createElement("canvas"); c.width=c.height=400; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,400,400); x.drawImage(renderer.domElement,0,0,400,400); url=c.toDataURL("image/jpeg",.86);
+      cam.position.copy(d0); }catch(e){}
+    product=save.product; design=save.design; PIECES=save.PIECES; return url; }
+  three={rebuild, async thumbs(ids,onEach){ for(const id of ids){ if(!PRODUCTS[id]||PRODUCTS[id].base==="glb"||lost) continue; const u=thumbOf(id); try{ rebuild(); resize(); }catch(e){} if(u) onEach(id,u); await new Promise(r=>setTimeout(r,60)); } }, snapshot(){ const sy=rotY,sx=rotX,C=PRODUCTS[design.product].cam; root.rotation.set(C.tilt??.06,C.rot*.8,0); if(dirty){dirty=false;refresh();} renderer.render(scene,cam);
+    const src=renderer.domElement,c=document.createElement("canvas"),w=480; c.width=w; c.height=Math.round(w*src.height/src.width);
+    const x=c.getContext("2d"),gr=x.createLinearGradient(0,0,0,c.height); gr.addColorStop(0,"#ffffff"); gr.addColorStop(1,"#eceef3"); x.fillStyle=gr; x.fillRect(0,0,c.width,c.height);
+    x.drawImage(src,0,0,c.width,c.height); root.rotation.set(sx,sy,0); return c.toDataURL("image/jpeg",.85); }};
+}
+
+/* ================= pricing ================= */
+function priceOf(pk){ return +(PRODUCTS[pk]&&PRODUCTS[pk].price)||0; }
+function renderSizes(){ $("#sizes").innerHTML=PR().sizes.map((s,i)=>`<div class="f"><label for="sz-${i}">${s}</label><input id="sz-${i}" type="number" min="0" max="999" inputmode="numeric" value="${sizes[s]||0}"></div>`).join("");
+  PR().sizes.forEach((s,i)=>$("#sz-"+i).oninput=e=>{ sizes[s]=clamp(parseInt(e.target.value)||0,0,999); updateSum(); }); }
+function pricing(){ const sides=printedPieces().length, qty=PR().sizes.reduce((a,s)=>a+(sizes[s]||0),0), base=priceOf(product);
+  const unit=base+sides*(+settings.printPrice||0), sub=unit*qty, delivery=!qty?0:((+settings.freeOver&&sub>=+settings.freeOver)?0:(+settings.fee||0));
+  return {sides,qty,base,unit,sub,delivery,total:sub+delivery}; }
+function updateSum(){ const p=pricing(), names=printedPieces().map(k=>PIECES[k]?.name).join(", ")||"хэвлэлгүй";
+  $("#sum").innerHTML=`<div class="row"><span>${esc(PR().name)}</span><span>${fmt(p.base)}</span></div>
+   <div class="row"><span>Хэвлэлт: ${p.sides} хэсэг (${esc(names)})</span><span>${fmt(p.sides*settings.printPrice)}</span></div>
+   <div class="row"><span>Нэгжийн үнэ × ${p.qty} ширхэг</span><span>${fmt(p.sub)}</span></div>
+   <div class="row"><span>Хүргэлт${+settings.freeOver?` (${fmt(settings.freeOver)}-өөс дээш үнэгүй)`:""}</span><span>${fmt(p.delivery)}</span></div>
+   <div class="row total"><span>Нийт</span><span>${fmt(p.total)}</span></div>`; }
+
+/* ================= views ================= */
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+function show(v){ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===v)));
+  ["shop","studio","mine","admin"].forEach(x=>$("#view-"+x).hidden=x!==v); window.scrollTo(0,0); if(v==="studio") requestAnimationFrame(sizeFlat); if(v==="admin") loadAdminOrders(); }
+document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{ document.querySelectorAll("[data-sub]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  ["orders","products","report","settings"].forEach(x=>$("#adm-"+x).hidden=b.dataset.sub!==x); if(b.dataset.sub==="report") renderReport(); if(b.dataset.sub==="products") renderCatEditor(); });
+
+/* ================= shop catalog page ================= */
+const THUMBS={}; let thumbT=null, F={q:"",bases:new Set(),colors:new Set(),sizes:new Set(),tags:new Set(),pmin:null,pmax:null,sort:"order",view:"grid"};
+const TAGS={new:"Шинэ",sale:"Хямдралтай",soldout:"Түр дууссан"};
+let thumbRun=0;
+function queueThumbs(){ clearTimeout(thumbT); thumbT=setTimeout(()=>{ if(!three||viewing||!Object.values(MODELS).every(m=>m.ready||m.failed)) return; const run=++thumbRun;
+  three.thumbs(Object.keys(PRODUCTS).filter(k=>PRODUCTS[k].active!==false),(id,u)=>{ if(run!==thumbRun) return; THUMBS[id]=u; const im=document.querySelector(`.pcard [data-open="${CSS.escape(id)}"] .pimg`); if(im) im.innerHTML=`<img src="${u}" alt="">`; }).catch(()=>{}); },400); }
+const shopList=()=>Object.entries(PRODUCTS).filter(([k,p])=>p.active!==false);
+function renderFilters(){
+  const list=shopList(), cnt=fn=>list.filter(([k,p])=>fn(p)).length;
+  const bases=[...new Set(list.map(([k,p])=>p.base))];
+  $("#fBase").innerHTML=bases.map(b=>`<label class="ck"><input type="checkbox" data-f="bases" value="${b}" ${F.bases.has(b)?"checked":""}>${esc(BASE_NAMES[b]||b)}<span class="cnt">${cnt(p=>p.base===b)}</span></label>`).join("");
+  const cols=[...new Set(list.flatMap(([k,p])=>p.colors||[]))];
+  $("#fColor").innerHTML=cols.map(h=>`<label class="ck"><input type="checkbox" data-f="colors" value="${esc(h)}" ${F.colors.has(h)?"checked":""}><i class="sq" style="background:${esc(h)}"></i>${esc(colorName(h))}<span class="cnt">${cnt(p=>(p.colors||[]).includes(h))}</span></label>`).join("");
+  const szs=[...new Set(list.flatMap(([k,p])=>p.sizes||[]))];
+  $("#fSize").innerHTML=szs.map(z=>`<button data-sz="${esc(z)}" aria-pressed="${F.sizes.has(z)}">${esc(z)}</button>`).join("");
+  $("#fTag").innerHTML=Object.entries(TAGS).map(([t,l])=>`<label class="ck"><input type="checkbox" data-f="tags" value="${t}" ${F.tags.has(t)?"checked":""}><i class="tag t-${t}"></i>${l}<span class="cnt">${cnt(p=>p.tag===t)}</span></label>`).join("");
+  const prices=list.map(([k,p])=>+p.price||0), lo=Math.min(...prices,0), hi=Math.max(...prices,1000), step=1000;
+  for(const id of ["#pMin","#pMax"]){ $(id).min=Math.floor(lo/step)*step; $(id).max=Math.ceil(hi/step)*step; $(id).step=step; }
+  if(F.pmin==null||F.pmin<+$("#pMin").min) F.pmin=+$("#pMin").min; if(F.pmax==null||F.pmax>+$("#pMax").max) F.pmax=+$("#pMax").max;
+  $("#pMin").value=F.pmin; $("#pMax").value=F.pmax; $("#pMinV").textContent=fmt(F.pmin); $("#pMaxV").textContent=fmt(F.pmax); }
+function renderShop(){
+  if(!$("#fBase").childElementCount) renderFilters();
+  const q=F.q.trim().toLowerCase();
+  let list=shopList().filter(([k,p])=>(!q||(p.name+" "+(p.desc||"")+" "+(BASE_NAMES[p.base]||"")).toLowerCase().includes(q))
+    &&(!F.bases.size||F.bases.has(p.base))&&(!F.colors.size||(p.colors||[]).some(c=>F.colors.has(c)))&&(!F.sizes.size||(p.sizes||[]).some(z=>F.sizes.has(z)))
+    &&(!F.tags.size||F.tags.has(p.tag))&&(+p.price>=F.pmin&&+p.price<=F.pmax));
+  if(F.sort==="name") list.sort((a,b)=>a[1].name.localeCompare(b[1].name,"mn"));
+  if(F.sort==="pa") list.sort((a,b)=>a[1].price-b[1].price); if(F.sort==="pd") list.sort((a,b)=>b[1].price-a[1].price);
+  $("#fCount").textContent=list.length; $("#pgrid").className="pgrid"+(F.view==="list"?" list":"");
+  $("#pgrid").innerHTML=list.length?list.map(([k,p])=>`<article class="pcard${p.tag==="soldout"?" out":""}"><button data-open="${esc(k)}" aria-label="${esc(p.name)} — загвар хийх">
+    <div class="pimg">${THUMBS[k]?`<img src="${THUMBS[k]}" alt="">`:`<span class="ph">${icon(p.base)}</span>`}</div>
+    ${p.tag&&TAGS[p.tag]?`<i class="tag t-${p.tag}" title="${TAGS[p.tag]}"></i>`:""}
+    <div class="pinfo"><span class="pname">${esc(p.name)}</span>
+      <div><div class="pcat">${esc(BASE_NAMES[p.base]||"")}${p.sizes&&p.sizes.length?" · "+esc(p.sizes[0]+(p.sizes.length>1?"–"+p.sizes[p.sizes.length-1]:"")):""}</div>
+      <div class="pdots">${(p.colors||[]).slice(0,7).map(h=>`<i style="background:${esc(h)}"></i>`).join("")}${(p.colors||[]).length>7?`<span class="pcat">+${p.colors.length-7}</span>`:""}</div></div>
+      <div class="pprice">${p.tag==="sale"&&+p.oldPrice>+p.price?`<s>${fmt(p.oldPrice)}</s>`:""}${fmt(p.price)}</div>
+      ${p.desc?`<span class="pdesc">${esc(p.desc)}</span>`:""}</div></button></article>`).join("")
+    :`<div class="empty" style="grid-column:1/-1">Шүүлтүүрт тохирох бүтээгдэхүүн олдсонгүй. <button class="linkbtn" id="fClear2">Шүүлтүүр цэвэрлэх</button></div>`;
+  const c2=$("#fClear2"); if(c2) c2.onclick=clearFilters; }
+function clearFilters(){ F.q=""; $("#fq").value=""; ["bases","colors","sizes","tags"].forEach(k=>F[k].clear()); F.pmin=F.pmax=null; renderFilters(); renderShop(); }
+$("#fClear").onclick=clearFilters;
+$("#fq").oninput=e=>{ F.q=e.target.value; renderShop(); };
+$("#side").addEventListener("change",e=>{ const t=e.target; if(t.dataset.f){ F[t.dataset.f][t.checked?"add":"delete"](t.value); renderShop(); } });
+$("#fSize").addEventListener("click",e=>{ const b=e.target.closest("[data-sz]"); if(!b) return; const z=b.dataset.sz; F.sizes.has(z)?F.sizes.delete(z):F.sizes.add(z); b.setAttribute("aria-pressed",String(F.sizes.has(z))); renderShop(); });
+$("#pMin").oninput=e=>{ F.pmin=Math.min(+e.target.value,F.pmax); e.target.value=F.pmin; $("#pMinV").textContent=fmt(F.pmin); renderShop(); };
+$("#pMax").oninput=e=>{ F.pmax=Math.max(+e.target.value,F.pmin); e.target.value=F.pmax; $("#pMaxV").textContent=fmt(F.pmax); renderShop(); };
+$("#fSort").onchange=e=>{ F.sort=e.target.value; renderShop(); };
+for(const [id,v] of [["#vGrid","grid"],["#vList","list"]]) $(id).onclick=()=>{ F.view=v; $("#vGrid").setAttribute("aria-pressed",String(v==="grid")); $("#vList").setAttribute("aria-pressed",String(v==="list")); renderShop(); };
+$("#fToggle").onclick=()=>$("#view-shop").classList.toggle("fopen");
+$("#pgrid").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(!b) return; const k=b.dataset.open;
+  if(PRODUCTS[k].tag==="soldout") return toast("Энэ бүтээгдэхүүн түр дууссан байна.");
+  if(viewing) $("#exitViewing").click(); if(k!==product){ useProduct(k); saveDraft(); renderAll(); if(three) three.rebuild(); } show("studio"); });
+$("#goStudio").onclick=()=>show("studio");
+$("#backShop").onclick=()=>show("shop");
+$("#bell").onclick=()=>{ show("admin"); };
+
+/* ================= data ================= */
+let db=null,user=null,uid=null,isAdmin=false,downloads=null,myOrders=[],adminOrders=[],statusFilter="all";
+const STATUSES=[{k:"new",l:"Шинэ",c:"s-new"},{k:"confirmed",l:"Баталгаажсан",c:"s-conf"},{k:"printing",l:"Хэвлэгдэж байна",c:"s-print"},{k:"shipping",l:"Хүргэлтэнд",c:"s-ship"},{k:"done",l:"Хүргэгдсэн",c:"s-done"},{k:"cancelled",l:"Цуцлагдсан",c:"s-cancel"}];
+const stMap=Object.fromEntries(STATUSES.map(s=>[s.k,s])), pill=k=>{ const s=stMap[k]||stMap.new; return `<span class="pill ${s.c}">${s.l}</span>`; };
+function applySettings(){ $("#shopName").textContent=settings.name||"Захиалгын Дэлгүүр"; document.title=settings.name||"Захиалгын Дэлгүүр";
+  $("#heroTitle").textContent=settings.title||"Өөрийн загвараа бүтээ"; if(settings.text) $("#heroText").textContent=settings.text;
+  $("#footText").textContent=(settings.name||"")+(settings.phone?" · Утас: "+settings.phone:""); renderProducts(); updateSum(); }
+try{ const c=JSON.parse(localStorage.getItem("contact")||"null"); if(c){ $("#cName").value=c.name||""; $("#cPhone").value=c.phone||""; $("#cDistrict").value=c.district||""; $("#cKhoroo").value=c.khoroo||""; $("#cAddress").value=c.address||""; } }catch(e){}
+
+$("#orderForm").addEventListener("submit",async e=>{ e.preventDefault(); const err=$("#formErr"); err.textContent="";
+  if(viewing) return err.textContent="Захиалгын загвар харах горимд байна. «Хаах» товчийг дарна уу.";
+  const name=$("#cName").value.trim(),phone=$("#cPhone").value.trim(),district=$("#cDistrict").value,khoroo=$("#cKhoroo").value.trim(),address=$("#cAddress").value.trim(),note=$("#cNote").value.trim();
+  const payment=document.querySelector('input[name="pay"]:checked')?.value||"", p=pricing();
+  if(!p.qty) return err.textContent="Дор хаяж нэг ширхэг оруулна уу.";
+  if(!name) return err.textContent="Нэрээ оруулна уу.";
+  if(!/^[0-9]{8}$/.test(phone)) return err.textContent="Утасны дугаар 8 оронтой тоо байх ёстой.";
+  if(!district) return err.textContent="Дүүрэг эсвэл аймгаа сонгоно уу.";
+  if(!address) return err.textContent="Дэлгэрэнгүй хаягаа оруулна уу.";
+  if(!db||!uid) return err.textContent="Захиалга илгээхийн тулд claude.ai-д нэвтэрсэн байх шаардлагатай.";
+  const btn=$("#submitBtn"); btn.disabled=true; btn.textContent="Илгээж байна…";
+  const now=new Date(), code="Z"+now.toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  try{
+    for(const l of design.layers.filter(l=>l.type==="img"&&l.src)){ if(!l.artId) l.artId="a"+rid()+rid(); await db.collection("orders/"+uid+"/files").doc(l.artId).set({src:l.src,name:l.name||""}); }
+    const d={product,base:PR().base,color:design.color,parts:design.parts||{},layers:design.layers.map(({src,...r})=>({...r,ar:layerAR(r)}))};
+    const preview=three?three.snapshot():"", cName=colorName(design.color), sz={}; PR().sizes.forEach(s=>{ if(sizes[s]) sz[s]=sizes[s]; });
+    await db.collection("orders/"+uid+"/list").doc(code).set({code,name,phone,district,khoroo,address,note,payment,product,productName:PR().name,design:d,preview,colorName:cName,
+      sizes:sz,qty:p.qty,unit:p.unit,sides:printedPieces(),subtotal:p.sub,delivery:p.delivery,total:p.total,status:"new",createdAt:now.toISOString()});
+    await db.doc("orders/"+uid).set({lastAt:now.toISOString(),lastCode:code}); saveDraft();
+    try{ localStorage.setItem("contact",JSON.stringify({name,phone,district,khoroo,address})); }catch(_){}
+    $("#cNote").value=""; toast("Захиалга илгээгдлээ: "+code); show("mine");
+  }catch(ex){ err.textContent=ex&&ex.code==="quota_exceeded"?"Захиалгын сан дүүрсэн байна. Дэлгүүртэй утсаар холбогдоно уу.":"Захиалга илгээж чадсангүй. Танд энэ хуудсанд «Contributor» эрх байгаа эсэхийг шалгаад дахин оролдоно уу."; }
+  finally{ btn.disabled=false; btn.textContent="Захиалга илгээх"; } });
+
+const pkOf=o=>{ const id=o.product||o.design?.product||"tshirt"; return ensureProduct(id,o.design?.base||id); };
+function orderCard(o,admin){ const d=new Date(o.createdAt), when=isNaN(d)?"":d.toLocaleString("mn-MN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+  const pk=pkOf(o), sz=Object.entries(o.sizes||{}).filter(([,q])=>q>0).map(([s,q])=>`${s}: ${q}`).join(" · "), sides=(o.sides||[]).map(k=>PRODUCTS[pk].pieces[k]?.name||k).join(", ")||"хэвлэлгүй";
+  return `<article class="order">${o.preview?`<img class="pv" src="${esc(o.preview)}" alt="${esc(o.code)} загвар">`:`<div class="pv"></div>`}
+   <div class="info"><div class="row"><strong class="mono">${esc(o.code)}</strong>${pill(o.status)}</div>
+    <div class="meta"><span>${esc(when)}</span><span>${esc(o.payment)}</span><span class="mono">Нийт: <b>${fmt(o.total)}</b></span></div>
+    <div><span class="chip-swatch" style="background:${esc(o.design?.color)}"></span>${esc(o.colorName)} ${esc(o.productName||PRODUCTS[pk].name)} · <span class="mono">${esc(sz)}</span> (${o.qty} ш)</div>
+    <div class="muted">Хэвлэх хэсэг: ${esc(sides)}</div>
+    ${admin?`<div><b>${esc(o.name)}</b> · <span class="mono">${esc(o.phone)}</span><br><span class="muted">${esc(o.district)}${o.khoroo?", "+esc(o.khoroo):""} — ${esc(o.address)}</span></div>`:""}
+    ${o.note?`<div class="muted">Тайлбар: ${esc(o.note)}</div>`:""}
+    ${admin?`<div class="row" style="justify-content:flex-start"><label class="muted" for="st-${esc(o.code)}">Төлөв:</label>
+      <select id="st-${esc(o.code)}" data-uid="${esc(o._uid)}" data-code="${esc(o.code)}" style="width:auto">${STATUSES.map(s=>`<option value="${s.k}" ${s.k===o.status?"selected":""}>${s.l}</option>`).join("")}</select>
+      <button class="btn small" data-open="${esc(o.code)}" data-uid="${esc(o._uid)}">Загварыг нээх · хэвлэх файл</button></div>`
+     :`<div><button class="btn ghost small" data-reuse="${esc(o.code)}">Энэ загварыг дахин ашиглах</button></div>`}</div></article>`; }
+function renderMine(){ const list=[...myOrders].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  $("#mineCount").hidden=!list.length; $("#mineCount").textContent=list.length;
+  $("#mineList").innerHTML=list.length?list.map(o=>orderCard(o,false)).join(""):`<div class="empty">Та одоогоор захиалга өгөөгүй байна. «Загвар хийх» хэсэгт бүтээгдэхүүнээ сонгоод захиалаарай.</div>`;
+  $("#mineList").querySelectorAll("[data-reuse]").forEach(b=>b.onclick=async()=>{ const o=myOrders.find(x=>x.code===b.dataset.reuse); if(!o||viewing) return; const pk=pkOf(o);
+    const layers=await withArt(uid,o.design?.layers||[]); designs[pk]={product:pk,color:o.design.color,parts:o.design.parts||{},layers}; useProduct(pk); saveDraft(); renderAll(); if(three) three.rebuild(); show("studio"); toast("Загвар ачаалагдлаа"); });
+  const bank=settings.bank?`<b>Төлбөр шилжүүлэх данс:</b><br>${esc(settings.bank).replace(/\n/g,"<br>")}<br><span class="muted">Гүйлгээний утга дээр захиалгын дугаараа бичнэ үү.</span>`:"";
+  $("#bankBox").innerHTML=bank; $("#bankBox").hidden=!bank||!list.length; }
+async function withArt(ou,layers){ const out=[]; for(const l of layers){ const c={...l}; if(c.type==="img"&&c.artId){ try{ const s=await db.collection("orders/"+ou+"/files").doc(c.artId).get(); if(s.exists) c.src=s.data().src; }catch(e){} } out.push(c); } return out; }
+async function loadAdminOrders(){ if(!isAdmin||!db) return;
+  try{ const m=await db.collection("orders").get(), all=[]; for(const d of m.docs){ const s=await db.collection("orders/"+d.id+"/list").get(); s.docs.forEach(x=>all.push({...x.data(),_uid:d.id})); } adminOrders=all; renderAdmin(); if(!$("#adm-report").hidden) renderReport(); }
+  catch(e){ $("#adminList").innerHTML=`<div class="notice bad">Захиалга ачаалж чадсангүй. Хуудсыг дахин нээнэ үү.</div>`; } }
+function renderAdmin(){ const counts={}; adminOrders.forEach(o=>counts[o.status]=(counts[o.status]||0)+1);
+  const live=adminOrders.filter(o=>o.status!=="cancelled"), rev=live.reduce((s,o)=>s+(+o.total||0),0), pcs=live.reduce((s,o)=>s+(+o.qty||0),0);
+  $("#stats").innerHTML=`<div class="stat"><span>Нийт захиалга</span><b>${adminOrders.length}</b></div><div class="stat"><span>Шинэ</span><b>${counts.new||0}</b></div>
+   <div class="stat"><span>Нийт ширхэг</span><b>${pcs} ш</b></div><div class="stat"><span>Борлуулалт</span><b>${fmt(rev)}</b></div>`;
+  $("#newCount").hidden=!counts.new; $("#newCount").textContent=counts.new||0; $("#bell").hidden=false; $("#bellN").hidden=!counts.new; $("#bellN").textContent=counts.new||0;
+  $("#statusFilters").innerHTML=[{k:"all",l:"Бүгд"},...STATUSES].map(s=>`<button class="chip" aria-pressed="${s.k===statusFilter}" data-s="${s.k}">${s.l} (${s.k==="all"?adminOrders.length:(counts[s.k]||0)})</button>`).join("")+`<button class="btn ghost small" id="refreshOrders">Шинэчлэх</button><button class="btn green small" id="ordersCsv">Excel-рүү экспорт</button>`;
+  $("#statusFilters").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ statusFilter=b.dataset.s; renderAdmin(); }); $("#refreshOrders").onclick=loadAdminOrders; $("#ordersCsv").onclick=()=>exportCSV(adminOrders.filter(o=>statusFilter==="all"||o.status===statusFilter));
+  const list=adminOrders.filter(o=>statusFilter==="all"||o.status===statusFilter).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  $("#adminList").innerHTML=list.length?list.map(o=>orderCard(o,true)).join(""):`<div class="empty">Энэ төлөвтэй захиалга алга.</div>`;
+  $("#adminList").querySelectorAll("select[data-code]").forEach(s=>s.onchange=async()=>{ try{ await db.collection("orders/"+s.dataset.uid+"/list").doc(s.dataset.code).update({status:s.value}); const o=adminOrders.find(x=>x.code===s.dataset.code); if(o) o.status=s.value; toast("Төлөв шинэчлэгдлээ"); renderAdmin(); }catch(e){ toast("Төлөв хадгалж чадсангүй"); } });
+  $("#adminList").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openOrder(b.dataset.uid,b.dataset.open)); }
+async function openOrder(ou,code){ const o=adminOrders.find(x=>x.code===code&&x._uid===ou); if(!o) return; toast("Загвар ачаалж байна…");
+  const pk=pkOf(o), layers=await withArt(ou,o.design?.layers||[]);
+  if(!viewing) stash={product,design,selId}; viewing={code,o};
+  product=pk; PIECES=PIECES_OF(pk); design={product:pk,color:o.design?.color||"#ffffff",parts:o.design?.parts||{},layers}; selId=null;
+  $("#viewingBar").hidden=false; $("#orderWrap").hidden=true;
+  $("#viewingText").innerHTML=`<b>${esc(code)}</b> · ${esc(o.name)} · ${esc(o.colorName)} ${esc(PRODUCTS[pk].name)}`;
+  $("#printBtns").innerHTML=printedPieces().map(k=>`<button class="btn small" data-pp="${k}">${PIECES[k].name} PNG</button>`).join("")||`<span class="muted">Хэвлэх зүйлгүй</span>`;
+  $("#printBtns").querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>exportPiece(b.dataset.pp));
+  renderAll(); if(three) three.rebuild(); show("studio"); }
+$("#exitViewing").onclick=()=>{ viewing=null; if(stash){ product=stash.product; PIECES=PIECES_OF(product); design=stash.design; selId=stash.selId; resetSizes(); } stash=null;
+  $("#viewingBar").hidden=true; $("#orderWrap").hidden=false; renderAll(); if(three) three.rebuild(); };
+async function exportPiece(k){ const c=renderPiece(k,40,{bg:false}), blob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(!downloads) return toast("Файл татах боломжгүй байна.");
+  try{ await downloads.save({filename:`${viewing.code}-${design.product}-${k}-${PIECES[k].w}x${PIECES[k].h}cm.png`,data:blob}); toast("Хэвлэх файл бэлэн"); }
+  catch(e){ if(e&&e.code!=="declined") toast("Файл татаж чадсангүй"); } }
+$("#settingsForm").addEventListener("submit",async e=>{ e.preventDefault(); const n=id=>Number($(id).value.replace(/\D/g,""))||0, prices={};
+  const s={name:$("#sName").value.trim(),title:$("#sTitle").value.trim(),text:$("#sText").value.trim(),prices:settings.prices||{},printPrice:n("#sPrint"),fee:n("#sFee"),freeOver:n("#sFree"),bank:$("#sBank").value.trim(),phone:$("#sPhone").value.trim()};
+  try{ await db.doc("shop/settings").set(s); toast("Тохиргоо хадгалагдлаа"); }catch(_){ toast("Хадгалж чадсангүй"); } });
+function fillSettings(){ $("#sName").value=settings.name||""; $("#sTitle").value=settings.title||""; $("#sText").value=settings.text||"";
+  $("#sPrint").value=settings.printPrice||0; $("#sFee").value=settings.fee||0; $("#sFree").value=settings.freeOver||0; $("#sBank").value=settings.bank||""; $("#sPhone").value=settings.phone||""; }
+
+/* ================= catalog editor ================= */
+let catEdit=null, catDirty=false;
+const palette=c=>[...new Set([...COLORS.map(x=>x.h),...(c.colors||[])])];
+function glbEditor(c,i){ const m=c.model;
+  return `<div class="glbbox"><span class="lbl">3D файл (.glb)</span>
+    <div class="btns" style="align-items:center"><label class="btn ghost small" for="gf-${i}">${m?"Файл солих":".glb файл сонгох"}</label><input type="file" id="gf-${i}" accept=".glb" data-act="glb" hidden>
+    <span class="muted">${m?`${esc(m.file||"")} · ${((m.size||0)/1048576).toFixed(1)} MB${c._buf?" · хадгалаагүй":""}`:"Файл оруулаагүй"}</span></div>
+    ${m?`<span class="muted">Материал бүр нэг хэвлэх хэсэг болно. Хэвлэхгүй хэсгийн чагтыг аваарай. Өргөн, өндөр нь хэвлэх талбайн бодит хэмжээ (см). Хадгалсны дараа 3D дээр текст урвуу эсвэл толин харагдвал «Эргүүлэх», «Толин»-г чагтлаад дахин хадгална.</span>
+    <div style="overflow-x:auto"><table class="ptable"><thead><tr><th>Материал</th><th>Хэсгийн нэр</th><th>Өргөн</th><th>Өндөр</th><th>Хэвлэнэ</th><th>Эргүүлэх</th><th>Толин</th></tr></thead><tbody>
+    ${m.pieces.map((p,j)=>`<tr><td><code>${esc(p.key)}</code></td><td><input data-pk="name" data-j="${j}" value="${esc(p.name)}" aria-label="Нэр"></td>
+      <td><input data-pk="w" data-j="${j}" value="${p.w}" inputmode="numeric" style="width:64px" aria-label="Өргөн"></td><td><input data-pk="h" data-j="${j}" value="${p.h}" inputmode="numeric" style="width:64px" aria-label="Өндөр"></td>
+      <td><input type="checkbox" data-pk="on" data-j="${j}" ${p.on!==false?"checked":""} style="width:auto" aria-label="Хэвлэнэ"></td>
+      <td><input type="checkbox" data-pk="fv" data-j="${j}" ${p.fv?"checked":""} style="width:auto" aria-label="Дээш доош эргүүлэх"></td><td><input type="checkbox" data-pk="fh" data-j="${j}" ${p.fh?"checked":""} style="width:auto" aria-label="Толин"></td></tr>`).join("")}</tbody></table></div>`:""}</div>`; }
+function renderCatEditor(){
+  if(!catEdit){ catEdit=JSON.parse(JSON.stringify(catalog||defaultCatalog())); catDirty=false; }
+  $("#catList").innerHTML=catEdit.map((c,i)=>`<div class="panel catitem${c.active===false?" off":""}" data-i="${i}">
+    <div class="row"><b>${esc(c.name||"Нэргүй бүтээгдэхүүн")}</b><span class="btns">
+      <button class="btn ghost small" data-act="up" aria-label="Дээш">↑</button><button class="btn ghost small" data-act="down" aria-label="Доош">↓</button><button class="btn danger small" data-act="del">Устгах</button></span></div>
+    <div class="two"><div class="f"><label for="cn-${i}">Нэр</label><input id="cn-${i}" data-k="name" value="${esc(c.name)}"></div>
+      <div class="f"><label for="cp-${i}">Үнэ (₮)</label><input id="cp-${i}" data-k="price" inputmode="numeric" value="${+c.price||0}"></div></div>
+    <div class="two"><div class="f"><label for="cb-${i}">3D загвар</label><select id="cb-${i}" data-k="base">${Object.keys(BASE_NAMES).map(o=>`<option value="${o}" ${o===c.base?"selected":""}>${BASE_NAMES[o]}</option>`).join("")}</select></div>
+      <div class="f"><label for="cs-${i}">Хэмжээ (таслалаар)</label><input id="cs-${i}" data-k="sizes" value="${esc((c.sizes||[]).join(", "))}"></div></div>
+    <div class="two"><div class="f"><label for="ct-${i}">Тэмдэг</label><select id="ct-${i}" data-k="tag"><option value="">Байхгүй</option>${Object.entries(TAGS).map(([t,l])=>`<option value="${t}" ${c.tag===t?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="f"><label for="co-${i}">Хуучин үнэ (хямдралд)</label><input id="co-${i}" data-k="oldPrice" inputmode="numeric" value="${+c.oldPrice||""}" placeholder="Жишээ: 65000"></div></div>
+    <div class="f"><label for="cd-${i}">Тайлбар</label><input id="cd-${i}" data-k="desc" value="${esc(c.desc||"")}" placeholder="Жишээ: 100% хөвөн, 320 гр/м²"></div>
+    <div class="f"><span class="lbl">Өнгө (сонгосон нь харагдана)</span><div class="swatches">${palette(c).map(h=>`<button class="sw" style="background:${esc(h)}" data-col="${esc(h)}" aria-pressed="${(c.colors||[]).includes(h)}" title="${esc(colorName(h))}" aria-label="${esc(colorName(h))}"></button>`).join("")}
+      <input type="color" data-act="addcol" aria-label="Өөр өнгө нэмэх" title="Өөр өнгө нэмэх" style="width:44px;height:32px"></div></div>
+    <label class="chk"><input type="checkbox" data-k="active" ${c.active!==false?"checked":""}> Дэлгүүрт харуулах</label>
+    ${c.base==="glb"?glbEditor(c,i):""}</div>`).join("");
+}
+function catItem(el){ const box=el.closest(".catitem"); return box?+box.dataset.i:-1; }
+$("#catList").addEventListener("input",e=>{ const i=catItem(e.target); if(i<0) return; const c=catEdit[i], t=e.target; catDirty=true;
+  if(t.dataset.pk){ const p=c.model.pieces[+t.dataset.j]; p[t.dataset.pk]=t.type==="checkbox"?t.checked:(t.dataset.pk==="name"?t.value:(+t.value.replace(/[^\d.]/g,"")||1)); return; }
+  const k=t.dataset.k; if(!k) return;
+  if(k==="price"||k==="oldPrice") c[k]=+t.value.replace(/\D/g,"")||0; else if(k==="sizes") c.sizes=t.value.split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+  else if(k==="active"){ c.active=t.checked; t.closest(".catitem").classList.toggle("off",!t.checked); } else if(k!=="base") c[k]=t.value; });
+$("#catList").addEventListener("change",async e=>{ const i=catItem(e.target); if(i<0) return; const c=catEdit[i], t=e.target; catDirty=true;
+  if(t.dataset.k==="tag"){ c.tag=t.value; return; }
+  if(t.dataset.k==="base"){ c.base=t.value; if(!c.sizes||!c.sizes.length) c.sizes=(BASES[c.base]||{}).sizes||["Нэг хэмжээ"]; renderCatEditor(); }
+  if(t.dataset.act==="addcol"){ c.colors=[...new Set([...(c.colors||[]),t.value])]; renderCatEditor(); }
+  if(t.dataset.act==="glb"){ const f=t.files[0]; t.value=""; if(!f) return;
+    if(f.size>12*1048576) return toast("Файл 12 MB-аас том байна. Загвараа хөнгөлөөд дахин оролдоно уу.");
+    if(!window.THREE||!THREE.GLTFLoader) return toast("3D файл уншигч ачаалагдсангүй.");
+    try{ const buf=await f.arrayBuffer(); const gltf=await new Promise((res,rej)=>new THREE.GLTFLoader().parse(buf.slice(0),"",res,rej));
+      const names=[]; gltf.scene.traverse(o=>{ if(!o.isMesh) return; (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{ const n=(m.name||o.name||"").trim(); if(n&&!names.includes(n)&&!/^(fixed|keep)/i.test(n)) names.push(n); }); });
+      if(!names.length) return toast("Загварт нэртэй материал олдсонгүй.");
+      const old=c.model&&c.model.pieces||[]; const id="m"+rid()+rid();
+      c.model={id,file:f.name.slice(0,60),size:f.size,chunks:0,pieces:names.map(n=>old.find(p=>p.key===n)||{key:n,name:n,w:40,h:50,on:true})};
+      c._buf=buf; MODEL_CACHE[id]=buf; renderCatEditor(); toast("Файл уншигдлаа. Хэсгүүдээ тохируулаад «Хадгалах» дарна уу.");
+    }catch(err){ toast("Файлыг уншиж чадсангүй. .glb, Draco шахалтгүй файл оруулна уу."); } } });
+$("#catList").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const i=catItem(b); if(i<0) return; catDirty=true;
+  if(b.dataset.col){ const c=catEdit[i], h=b.dataset.col; c.colors=(c.colors||[]).includes(h)?c.colors.filter(x=>x!==h):[...(c.colors||[]),h]; b.setAttribute("aria-pressed",String(c.colors.includes(h))); return; }
+  const a=b.dataset.act; if(a==="up"&&i>0) [catEdit[i-1],catEdit[i]]=[catEdit[i],catEdit[i-1]];
+  if(a==="down"&&i<catEdit.length-1) [catEdit[i+1],catEdit[i]]=[catEdit[i],catEdit[i+1]];
+  if(a==="del"){ if(b.dataset.confirm!=="1"){ b.dataset.confirm="1"; b.textContent="Дахин дарж устгана"; return; } catEdit.splice(i,1); }
+  renderCatEditor(); });
+$("#catAdd").onclick=()=>{ if(!catEdit) renderCatEditor(); catEdit.push({id:"p"+rid(),base:"tshirt",name:"Шинэ бүтээгдэхүүн",price:25000,sizes:["S","M","L","XL","2XL"],colors:COLORS.map(c=>c.h),desc:"",active:true}); catDirty=true; renderCatEditor();
+  setTimeout(()=>{ const el=$(`#cn-${catEdit.length-1}`); if(el){ el.scrollIntoView({block:"center"}); el.select(); } },0); };
+function toB64(buf){ const u=new Uint8Array(buf); let str=""; for(let i=0;i<u.length;i+=0x8000) str+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(str); }
+$("#catSave").onclick=async()=>{ if(!db||!catEdit) return; const msgEl=$("#catMsg"), btn=$("#catSave");
+  if(catEdit.some(c=>!String(c.name||"").trim())) return msgEl.textContent="Бүх бүтээгдэхүүнд нэр өгнө үү.";
+  if(!catEdit.some(c=>c.active!==false)) return msgEl.textContent="Дор хаяж нэг бүтээгдэхүүн дэлгүүрт харагдах ёстой.";
+  const noModel=catEdit.find(c=>c.base==="glb"&&!c.model); if(noModel) return msgEl.textContent=`«${noModel.name}»-д .glb файл оруулна уу.`;
+  btn.disabled=true;
+  try{
+    for(const c of catEdit){ if(!c._buf) continue; const b64=toB64(c._buf), size=190000, n=Math.ceil(b64.length/size);
+      for(let k=0;k<n;k++){ msgEl.textContent=`«${c.name}» 3D файл хадгалж байна… ${k+1}/${n}`; await db.doc(`shop/catalog/models/${c.model.id}_${k}`).set({d:b64.slice(k*size,(k+1)*size)}); }
+      c.model.chunks=n; delete c._buf; }
+    const keep=new Set(catEdit.filter(c=>c.model).map(c=>c.model.id));
+    const gone=(catalog||[]).filter(c=>c.model&&!keep.has(c.model.id)).map(c=>c.model);
+    const clean=catEdit.map(c=>{ const o={...c}; delete o._buf; return o; });
+    msgEl.textContent="Хадгалж байна…"; await db.doc("shop/catalog").set({products:clean,updatedAt:new Date().toISOString()});
+    for(const m of gone) for(let k=0;k<(m.chunks||0);k++) await db.doc(`shop/catalog/models/${m.id}_${k}`).delete().catch(()=>{});
+    catDirty=false; catEdit=null; msgEl.textContent=""; toast("Бүтээгдэхүүн хадгалагдлаа");
+  }catch(e){ msgEl.textContent=e&&e.code==="quota_exceeded"?"Өгөгдлийн сангийн хэмжээ дүүрсэн байна. 3D файлаа хөнгөлнө үү.":"Хадгалж чадсангүй. Дахин оролдоно уу."; }
+  finally{ btn.disabled=false; } };
+function afterCatalog(){ buildProducts(); if(viewing) return;
+  const act=Object.keys(PRODUCTS).filter(k=>PRODUCTS[k].active!==false); if(!act.includes(product)) product=act[0]||Object.keys(PRODUCTS)[0];
+  useProduct(product); renderAll(); if(three) three.rebuild(); renderFilters(); renderShop(); queueThumbs();
+  if(isAdmin&&!catDirty){ catEdit=null; if(!$("#adm-products").hidden) renderCatEditor(); } }
+
+/* ================= report ================= */
+let period=30;
+document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{ period=+b.dataset.per; document.querySelectorAll("[data-per]").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); renderReport(); });
+const dayKey=d=>{ const x=new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+function inPeriod(){ const from=period?Date.now()-period*864e5:0; return adminOrders.filter(o=>new Date(o.createdAt).getTime()>=from); }
+function barList(el,rows,fmtV){ const max=Math.max(1,...rows.map(r=>r[1])); $(el).innerHTML=rows.length?rows.map(([n,v,extra])=>`<div class="rbar"><span class="nm" title="${esc(n)}">${extra||""}${esc(n)}</span><span class="tr"><span class="fl" style="display:block;width:${(v/max*100).toFixed(1)}%"></span></span><span class="vl">${fmtV(v)}</span></div>`).join(""):`<div class="muted">Өгөгдөл алга</div>`; }
+function group(list,keyFn,valFn){ const m={}; list.forEach(o=>{ const ks=[].concat(keyFn(o)); ks.forEach(k=>{ if(k==null) return; const [kk,vv]=Array.isArray(k)?k:[k,valFn(o)]; m[kk]=(m[kk]||0)+vv; }); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function renderReport(){
+  if(!isAdmin) return;
+  const all=inPeriod(), live=all.filter(o=>o.status!=="cancelled");
+  const rev=live.reduce((s,o)=>s+(+o.total||0),0), pcs=live.reduce((s,o)=>s+(+o.qty||0),0), done=all.filter(o=>o.status==="done").length;
+  const cust=new Set(all.map(o=>o._uid)).size, cancel=all.length-live.length;
+  $("#rKpi").innerHTML=[["Борлуулалт",fmt(rev)],["Захиалга",all.length],["Дундаж захиалга",fmt(live.length?rev/live.length:0)],["Нийт ширхэг",pcs+" ш"],["Үйлчлүүлэгч",cust],["Хүргэгдсэн",done],["Цуцлагдсан",cancel]]
+    .map(([l,v])=>`<div class="stat"><span>${l}</span><b>${v}</b></div>`).join("");
+  // daily chart
+  const days=period||Math.max(7,Math.ceil((Date.now()-Math.min(Date.now(),...all.map(o=>new Date(o.createdAt).getTime())))/864e5)+1);
+  const nD=Math.min(days,120), keys=[]; for(let i=nD-1;i>=0;i--) keys.push(dayKey(Date.now()-i*864e5));
+  const byDay=Object.fromEntries(keys.map(k=>[k,0])); live.forEach(o=>{ const k=dayKey(o.createdAt); if(k in byDay) byDay[k]+=(+o.total||0); });
+  const vals=keys.map(k=>byDay[k]), mx=Math.max(1,...vals), W=760,H=220,pl=56,pb=26,pt=10,cw=(W-pl-8)/nD;
+  const nice=v=>{ const p=10**Math.floor(Math.log10(v)); return Math.ceil(v/p)*p; }, top=nice(mx), ticks=[0,.25,.5,.75,1].map(t=>t*top);
+  const kfmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+" сая":v>=1e3?Math.round(v/1e3)+"k":String(v);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Өдрийн борлуулалтын график">`;
+  ticks.forEach(t=>{ const y=pt+(H-pt-pb)*(1-t/top); svg+=`<line x1="${pl}" x2="${W-4}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${kfmt(t)}</text>`; });
+  const every=Math.ceil(nD/10);
+  vals.forEach((v,i)=>{ const h=(H-pt-pb)*v/top, x=pl+i*cw+cw*.15, y=H-pb-h; svg+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(cw*.7).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="2" fill="var(--accent)"><title>${keys[i]}: ${fmt(v)}</title></rect>`;
+    if(i%every===0||i===nD-1) svg+=`<text x="${(x+cw*.35).toFixed(1)}" y="${H-8}" text-anchor="middle">${keys[i].slice(5).replace("-","/")}</text>`; });
+  $("#rDays").innerHTML=svg+"</svg>";
+  $("#rDayNote").textContent=`Сүүлийн ${nD} хоног · цуцлагдсан захиалгыг оруулаагүй · хамгийн их: ${fmt(mx===1&&!vals.some(Boolean)?0:mx)}`;
+  barList("#rProd",group(live,o=>o.productName||PRODUCTS[pkOf(o)].name,o=>+o.total||0),fmt);
+  barList("#rStatus",STATUSES.map(s=>[s.l,all.filter(o=>(o.status||"new")===s.k).length]).filter(r=>r[1]),v=>v+" ш");
+  barList("#rSize",group(live,o=>Object.entries(o.sizes||{}).map(([k,q])=>[k,+q||0])),v=>v+" ш");
+  barList("#rColor",group(live,o=>[[o.colorName||"—",+o.qty||0]]).map(r=>{ const c=COLORS.find(x=>x.n===r[0]); return [r[0],r[1],c?`<span class="chip-swatch" style="background:${c.h}"></span>`:""]; }),v=>v+" ш");
+  barList("#rDist",group(live,o=>o.district||"—",o=>+o.total||0).slice(0,10),fmt);
+  barList("#rPay",group(live,o=>o.payment||"—",()=>1),v=>v+" захиалга");
+}
+$("#csvBtn").onclick=()=>exportCSV(inPeriod());
+async function exportCSV(list){ const rows=[["Код","Огноо","Төлөв","Бүтээгдэхүүн","Өнгө","Хэмжээ","Ширхэг","Нийт","Нэр","Утас","Дүүрэг","Хороо","Хаяг","Төлбөр"]];
+  list.forEach(o=>rows.push([o.code,o.createdAt,(stMap[o.status]||stMap.new).l,o.productName||PRODUCTS[pkOf(o)].name,o.colorName,Object.entries(o.sizes||{}).map(([k,q])=>k+":"+q).join(" "),o.qty,o.total,o.name,o.phone,o.district,o.khoroo,o.address,o.payment]));
+  const csv="﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  if(!downloads) return toast("Файл татах боломжгүй байна.");
+  try{ await downloads.save({filename:`borluulalt-${dayKey(Date.now())}.csv`,data:csv}); }catch(e){ if(e&&e.code!=="declined") toast("Файл татаж чадсангүй"); } };
+
+/* ================= boot ================= */
+renderAll(); init3D(); renderFilters(); renderShop(); queueThumbs();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ invalidate(); queueThumbs(); });
+(async()=>{ const C=window.claude; if(!C||!C.use){ $("#accessNote").hidden=false; $("#accessNote").textContent="Захиалга илгээхийн тулд энэ хуудсыг claude.ai дээр нээнэ үү."; return; }
+  [db,user,downloads]=await Promise.all([C.use("db"),C.use("user"),C.use("downloads")]);
+  if(!db){ $("#accessNote").hidden=false; $("#accessNote").textContent="Захиалга илгээхийн тулд claude.ai-д нэвтэрнэ үү."; $("#acct").hidden=false; $("#acct").innerHTML=`<span class="role">Нэвтрээгүй · claude.ai-д нэвтэрч орно уу</span>`; renderMine(); return; }
+  uid=user?await user.id():null; isAdmin=user?await user.canEdit():false; if(isAdmin) $("#tab-admin").hidden=false;
+  if(user){ try{ const me=await user.me(), nm=me.name||"Хэрэглэгч"; const a=$("#acct"); a.hidden=false;
+    a.innerHTML=`<span class="av" aria-hidden="true"></span><span><b class="nmx"></b><br><span class="role">${(await user.isOwner())?"Эзэмшигч":isAdmin?"Админ":"Үйлчлүүлэгч"}</span></span>`;
+    a.querySelector(".av").textContent=nm.trim().charAt(0).toUpperCase(); a.querySelector(".nmx").textContent=nm; }catch(e){} }
+  db.doc("shop/catalog").onSnapshot(s=>{ const d=s.exists?s.data():null; catalog=d&&Array.isArray(d.products)&&d.products.length?d.products:null; afterCatalog(); },()=>{});
+  db.doc("shop/settings").onSnapshot(s=>{ if(s.exists) settings={...settings,...s.data()}; if(!catalog){ buildProducts(); } applySettings(); renderMine(); if(isAdmin) fillSettings(); },()=>{});
+  if(uid) db.collection("orders/"+uid+"/list").onSnapshot(s=>{ myOrders=s.docs.map(d=>d.data()); renderMine(); },()=>{}); else renderMine();
+  if(isAdmin){ loadAdminOrders(); setInterval(()=>{ if(!$("#view-admin").hidden) loadAdminOrders(); },60000); }
+  if(user&&!isAdmin){ const w=await user.can("data.write"); if(w===false){ $("#accessNote").hidden=false; $("#accessNote").textContent="Танд зөвхөн үзэх эрх байна. Захиалга өгөхийн тулд дэлгүүрийн эзнээс «Contributor» эрх хүснэ үү."; } }
+})();
+</script>
